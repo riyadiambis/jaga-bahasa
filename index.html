@@ -59,6 +59,14 @@
 .quiz11 progress{width:100%;height:9px;accent-color:#6444ce;margin-top:12px}.quiz11 p{margin:10px 0 4px}.opts11 button:disabled{opacity:1;cursor:default}.opts11 .right11{border-color:#108060;background:#eafaf4;color:#065944}.opts11 .bad11{border-color:#c94148;background:#fff1ee;color:#9d3036}
 .explain11{padding:18px;margin-top:18px;border-radius:16px;background:#f5f7fc}.figure11{max-width:525px;margin:0 auto 6px}.morph11{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:19px;font-weight:600;margin:12px 0}.morph11 span,.morph11 b{padding:5px 10px;border-radius:9px;background:white;color:#5138a6}.morph11 b{color:#086452;background:#dbf4e9}.morph11 del{color:#af3545;text-decoration-thickness:2px}
 @media(max-width:700px){.types11,.opts11{grid-template-columns:1fr;gap:7px}.types11 button,.opts11 button{padding:10px}.quiz11 small{font-size:13px}.quiz11 .go{padding:11px 12px}.actions11 button,.bottom11 .go{width:100%}.explain11{padding:10px}.morph11{font-size:16px;gap:5px}.quiz11 .top{flex-wrap:wrap}.figure11 svg text{font-size:23px}}
+</style><style>
+#machine .stage5{margin:8px 0 6px}#machine .st5{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;margin:6px 0 8px}
+.st5 div{border-radius:11px;padding:8px 12px;background:#f2f0ff}.st5 div:last-child{background:#e8f7f3}.st5 b{display:block;font-size:16px;overflow-wrap:anywhere}#machine .stage5 details{border:none;padding:4px 0;color:#39476e}
+#machine .stage5 details p{margin:6px 0;font-size:14px}.stage5 h3{margin:10px 0 2px}.stage5 td,.stage5 th{overflow-wrap:anywhere}.stage5 table{table-layout:fixed}
+#free5{display:flex;gap:6px;flex-wrap:wrap}#machine #free5 select{min-width:74px;width:75px;flex:none}#free5 input{min-width:95px;width:40%;padding:8px;border:1px solid #c7c8e5;border-radius:9px;flex:1}#free5 button{padding:8px 12px}
+#machine .caution5{margin:5px 0;color:#8c4410;background:#fff3dd;padding:6px;border-radius:8px;font-size:14px}.caption5{display:block;font-size:13px;color:#5939be;margin-top:6px}
+#machine .controls{position:sticky;bottom:-1px;background:white;padding:5px 0;z-index:1}#machine .graph9{max-width:566px}#machine .readout{min-height:0;padding:9px 0}#machine .labhead{margin-bottom:7px}
+@media(max-width:600px){#machine .stage5 small{font-size:10px;letter-spacing:0}.st5 div{padding:6px}.st5 b{font-size:13px}#machine .stage5 summary{font-size:13px}#machine .graph9{max-width:100%}#machine .controls{position:static}}
 </style></head><body><header><div class="bar"><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#6041d6"/><path fill="white" d="M6 10Q14 9 19 13V32Q13 28 6 29ZM34 10Q26 9 21 13V32Q27 28 34 29Z"/><path d="M12 18l6 6 10-12" stroke="#6041d6" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg><div>JAGA <em>Bahasa</em></div></div><nav aria-label="Kegiatan"></nav><button class="help" onclick="document.querySelector('dialog').showModal()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01"/></svg> Panduan</button></div></header><main>
 <section class="hero"><div><h1></h1><p id="sub"></p></div>
 <svg class="art" viewBox="0 0 240 185" aria-hidden="true"><ellipse cx="123" cy="168" rx="82" ry="8" fill="#dcd6f6"/><g fill="none" stroke="#332556" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"><path d="M101 130q-2 20-15 28m46-29 11 29" stroke-width="6"/><path fill="#ffbc3d" d="M93 152q-26-6-27 9 7 5 27 2Zm45 0q25-6 26 10-9 4-26 1Z"/><path d="M62 87Q34 92 40 122" stroke-width="5"/><circle cx="41" cy="124" r="8" fill="white"/><g transform="rotate(-9 110 90)"><rect x="64" y="28" width="101" height="118" rx="12" fill="#9172ff"/><rect x="57" y="28" width="101" height="113" rx="12" fill="#6341db"/><rect x="58" y="118" width="103" height="23" rx="11" fill="#fffdf7"/><path d="M76 130h82" stroke-width="2" stroke="#beb4de"/><path fill="#ffb836" d="M127 124v25l9-6 8 6v-25Z"/><rect x="56" y="22" width="104" height="103" rx="11" fill="#9479fa"/><path fill="#7250e1" d="M72 22H66Q56 22 56 35v93q4-5 16-4Z"/><path d="M82 31h60" stroke="#c9b9ff"/><ellipse cx="99" cy="70" rx="4" ry="8" fill="#302053"/><ellipse cx="137" cy="70" rx="4" ry="8" fill="#302053"/><path d="M108 82q9 16 19 0" stroke-width="4"/><path d="M84 82h9m47 0h9" stroke="#ffafb9" stroke-width="7"/><path d="M87 104h55" stroke="#6242c3" stroke-width="3"/></g><g transform="rotate(24 189 83)"><rect x="180" y="15" width="21" height="93" rx="6" fill="#ffc649"/><path d="M180 32h21v-9q0-8-8-8h-5q-8 0-8 8Z" fill="#ff9398"/><path d="M180 32h21v9h-21Z" fill="white"/><path d="M188 46v54" stroke="#fff2b1"/><path fill="#ffedc4" d="M180 104h21l-10 25Z"/><path d="M187 120h7l-3 9Z" fill="#302053"/></g><path d="M157 94q17 18 31-6" stroke-width="5"/><path fill="white" d="M181 86q0-11 7-10l7 3q6 5 0 12t-14-5Z"/><path d="M29 40q1 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15ZM210 108q1 12 11 13-10 1-11 13-1-12-11-13 10-1 11-13Z" fill="#ffd044" stroke-width="2.5"/><path d="M34 33l-5-8m17 5 1-12m158 59 11-3m-12 13 6 3" stroke="#7951db"/></g></svg></section>
@@ -68,37 +76,82 @@
 
 
 // FST imbuhan meN-/peN- (versi JavaScript untuk alat web)
-const V = 'aiueo';
-const DIFTONG = ['ai', 'au', 'ei', 'oi'];
-const PENGECUALIAN = { 'peN:program': ['pemrogram', 'Pengecualian leksikal (KBBI): p pada program luluh pada peN-'] };
-function jumlahSuku(k) {
-  let n = 0, i = 0;
-  while (i < k.length) {
-    if (V.includes(k[i])) { n++; if (DIFTONG.includes(k.slice(i, i + 2))) i++; }
-    i++;
+// JAGA 5.0. Tables compiled once. No word-list lookup for regular output.
+const ABC5=[...'abcdefghijklmnopqrstuvwxyz'], V5='aiueo'
+const lex5=new Map([['peN:program','EX'],['meN:pertinggi','PER'],['meN:pertegas','PER'],['meN:perdalam','PER'],['meN:peroleh','PER'],['meN:perhatikan','PER'],['peN:main','HI']])
+const D5=new Map(),A5=new Map(),B5=new Map()
+function arc5(map,q,x,n,out=[]){
+ const key=q+'|'+x
+ if(map.has(key))throw Error('Transisi ganda '+key)
+ map.set(key,[n,out])
+}
+for(const q of ['D0','Da','De','Do','D1','D2'])for(const x of ABC5){
+ const v=V5.includes(x),dip=['ai','au','ei','oi'].includes(q.slice(1)+x)
+ const n=q==='D0'?(v?('aeo'.includes(x)?'D'+x:'D1'):'D0'):q==='D2'||(v&&!dip)?'D2':'D1'
+ arc5(D5,q,x,n)
+}
+for(const x of [...ABC5,'#']){
+ arc5(A5,'salin',x,x==='#'?'akhir':'salin',[x])
+ arc5(B5,'qS',x,x==='#'?'qF':'qS',x==='#'?[]:[x])
+ if('kpts'.includes(x))arc5(B5,'qL',x,'qS')
+}
+for(const a of ['meN','peN']){
+ const root=a.slice(0,2)
+ for(const suf of ['','m','n','ny','ng','nge'])for(const op of ['T','L']){
+  const pre=root+suf;arc5(B5,'q0',op+'('+pre+')',op==='L'?'qL':'qS',[pre])
+ }
+ for(const cls of ['ONE','MANY',...(a==='peN'?['EX','HI']:['PER'])]){
+  const label=a+'/'+cls
+  arc5(A5,'awal',label,label)
+  for(const x of ABC5){
+   const q=label+'/'+x
+   arc5(A5,label,x,q)
+   for(const y of [...ABC5,'#']){
+    const single=cls==='ONE'&&!(x==='s'&&y!=='#'&&!V5.includes(y))
+    const cut=cls==='EX'||(cls==='MANY'&&'kpts'.includes(x)&&V5.includes(y))
+    const suf=single?'nge':(V5+'ghk').includes(x)?'ng':'pbfv'.includes(x)?'m':x==='s'&&cut?'ny':'stcdjz'.includes(x)?'n':''
+    const tag=(cut?'L':'T')+'('+root+suf+')'
+    arc5(A5,q,y,y==='#'?'akhir':'salin',[tag,x,y])
+   }
   }
-  return n;
+ }
 }
-function bentuk(a,k){
+function run5(map,state,tape){
+ const steps=[],tokens=[]
+ for(const input of tape){
+  const a=map.get(state+'|'+input)
+  if(!a)throw Error('Transisi tidak tersedia')
+  const [next,output]=a
+  steps.push({from:state,input,next,output:output.join(' ')||'ε'})
+  tokens.push(...output);state=next
+ }
+ return {state,tokens,steps}
+}
+function bentuk(a,k,config={}){
  k=k.trim().toLowerCase()
- const ex=!!PENGECUALIAN[a+':'+k],single=!ex&&jumlahSuku(k)===1
- const drop=ex||(!single&&/^[kpts][aiueo]/.test(k))
- const suffix=ex?'m':single?'nge':/^(kh|[aiueoghk])/.test(k)?'ng':/^[pbfv]/.test(k)?'m':/^s[aiueo]/.test(k)?'ny':/^[stcdjz]/.test(k)?'n':''
- const prefix=(a==='meN'?'me':'pe')+suffix
- const tag=(drop?'L':'T')+'('+prefix+')'
- const rule=ex?'Pengecualian khusus peN- dan program. Huruf p luluh':single?'Satu inti suku kata. Kata dasar tetap utuh':drop?'Huruf '+k[0]+' diikuti vokal sehingga luluh':'Awalan '+prefix+'- ditambahkan tanpa menghilangkan huruf awal'
- let state='q0',hasil='',trace=[]
- function step(input,output,next,note){
-   hasil+=output;trace.push({from:state,input,output:output||'ε',next,hasil,note});state=next
+ if(!/^[a-z]+$/.test(k)||!['meN','peN'].includes(a))throw Error('Masukan tidak sah')
+ const d=run5(D5,'D0',k)
+ const lex=!config.noLex&&lex5.get(a+':'+k)
+ const cls=lex||(!config.noDFA&&d.state!=='D2'&&d.state!=='D0'?'ONE':'MANY')
+ const f=run5(A5,'awal',[a+'/'+cls,...k,'#'])
+ const tag=f.tokens[0],cut=tag.startsWith('L')
+ if(config.noDrop)f.tokens[0]='T'+tag.slice(1)
+ const g=run5(B5,'q0',f.tokens),trace=g.steps
+ const kaidah=lex==='PER'?'Entri khusus berawalan per-. Huruf p dipertahankan':lex==='EX'?'Pengecualian peN- dan program. Huruf p luluh':lex==='HI'?'Pada main, a dan i dihitung terpisah':cls==='ONE'&&/^s[^aiueo]/.test(k)?'Gugus awal s dipertahankan meskipun hanya ada satu inti vokal':cls==='ONE'?'Satu inti vokal terdeteksi. Kata dasar dipertahankan':cut?'Huruf '+k[0]+' diikuti vokal sehingga luluh':'Huruf awal tetap disalin'
+ let hasil=''
+ for(const t of trace){
+  if(t.output!=='ε')hasil+=t.output
+  t.hasil=hasil
+  t.note=t.from==='q0'?kaidah+'. Tulis '+t.output+' terlebih dahulu.':t.from==='qL'?'Lewati '+t.input+'. Simbol ε berarti tidak ada keluaran baru.':t.next==='qF'?'Masukan habis. Bentuk yang dihasilkan ialah '+hasil+'.':'Salin '+t.input+' ke akhir keluaran.'
  }
- step(tag,prefix,drop?'qL':'qS',rule+'. Tulis '+prefix+' terlebih dahulu.')
- for(const c of k){
-   if(state==='qL')step(c,'','qS','Lewati '+c+'. Simbol ε berarti tidak ada keluaran baru.')
-   else step(c,c,'qS','Salin '+c+' ke akhir keluaran.')
- }
- step('#','','qF','Masukan habis. Bentuk yang dihasilkan ialah '+hasil+'.')
- return {hasil,trace,kaidah:rule,tag}
+ return {hasil,kaidah,tag:f.tokens[0],trace,dfa:d,first:f,cls}
 }
+function beda5(kunci,jawab){
+ let i=0
+ while(i<Math.min(kunci.length,jawab.length)&&kunci[i]===jawab[i])i++
+ return kunci===jawab?'Kedua bentuk sama.':'Perbedaan pertama di posisi '+(i+1)+'. Mesin membaca hasil '+(kunci[i]||'∅')+' dan jawaban memuat '+(jawab[i]||'∅')+'.'
+}
+
 function graph(t,steps,print=false){
  const drop=steps[0].next==='qL',pre=steps[0].output,active=t?t.next:'q0'
  const edge=(u,v,path,x,y,label)=>{
@@ -116,11 +169,21 @@ function graph(t,steps,print=false){
 }
 function lab(a='meN',k='pesona'){
  const i=data.findIndex(r=>r[0]===a&&r[1]===k)
- if(i<0)return
+ if(!/^[a-z]{1,30}$/.test(k)||!["meN","peN"].includes(a))return
  const result=bentuk(a,k),steps=result.trace,box=$('#machine')
  let pos=0,timer=0
  if(box.stopLab)box.stopLab()
- box.innerHTML='<div class="labhead"><div><small>JAGA BAHASA &nbsp; / &nbsp; LAB AUTOMATA</small><h2>'+a+'- + '+k+'</h2></div><button id="exitlab" aria-label="Tutup simulasi">×</button></div><div class="chooser"><select aria-label="Pilih pasangan kata dan prefiks" id="pair">'+data.map(([a,k],j)=>'<option value="'+j+'">'+k+' · '+a+'-</option>').join('')+'</select><div class="samples"></div></div><div class="canvas9"><div class="graph9"></div><div class="strip9"></div></div><div class="readout" aria-live="polite"></div><div class="controls"><button id="rewind" aria-label="Ulang dari awal">↺</button><button id="backstep">Kembali</button><button id="play9">Putar</button><button class="go" id="step">Lanjut<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><details><summary>Tabel transisi dan arti simbol</summary><p class="note">Label panah dibaca sebagai masukan : keluaran. L berarti luluh, T berarti tetap, α adalah awalan yang dipilih, c adalah huruf yang luluh, dan x adalah huruf yang disalin. Simbol ε berarti tidak ada keluaran baru. Tanda # menandai akhir kata.</p><table><thead><tr><th>Asal</th><th>Baca</th><th>Tulis</th><th>Tujuan</th><th>Hasil</th></tr></thead><tbody>'+steps.map(t=>'<tr>'+[t.from,t.input,t.output,t.next,t.hasil].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></details>'
+ box.innerHTML='<div class="labhead"><div><small>JAGA BAHASA &nbsp; / &nbsp; LAB AUTOMATA 5</small><h2>'+a+'- + '+k+'</h2></div><button id="exitlab" aria-label="Tutup simulasi">×</button></div><div class="chooser"><select aria-label="Pilih pasangan kata dan prefiks" id="pair">'+data.map(([a,k],j)=>'<option value="'+j+'">'+k+' · '+a+'-</option>').join('')+'</select><div class="samples"></div></div><div class="canvas9"><div class="graph9"></div><div class="strip9"></div></div><div class="readout" aria-live="polite"></div><div class="controls"><button id="rewind" aria-label="Ulang dari awal">↺</button><button id="backstep">Kembali</button><button id="play9">Putar</button><button class="go" id="step">Lanjut<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><details><summary>Tabel FST B dan arti simbol</summary><p class="note">Label panah dibaca sebagai masukan : keluaran. L berarti luluh, T berarti tetap, α adalah awalan yang dipilih, c adalah huruf yang luluh, dan x adalah huruf yang disalin. Simbol ε berarti tidak ada keluaran baru. Tanda # menandai akhir kata.</p><table><thead><tr><th>Asal</th><th>Baca</th><th>Tulis</th><th>Tujuan</th><th>Hasil</th></tr></thead><tbody>'+steps.map(t=>'<tr>'+[t.from,t.input,t.output,t.next,t.hasil].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></details>'
+
+ const stage=document.createElement('div');stage.className='stage5'
+ const d=result.dfa,one=d.state==='D2'?'2+ inti':d.state==='D0'?'0 inti':'1 inti'
+ const label=result.cls==='ONE'||result.cls==='MANY'?'Aturan umum':'Entri khusus'
+ const seq=steps=>steps.map(r=>'<tr><td>'+r.from+'</td><td>'+r.input+'</td><td>'+r.next+'</td><td>'+r.output+'</td></tr>').join('')
+ const detail=(name,ex,list)=>'<h3>'+name+'</h3><p>'+ex+'</p><table><thead><tr><th>Asal</th><th>Baca</th><th>Tujuan</th><th>Tulis</th></tr></thead><tbody>'+seq(list)+'</tbody></table>'
+ stage.innerHTML='<div class="st5"><div><small>1 · DFA</small><b>'+one+'</b></div><div><small>2 · FST A</small><b>'+result.tag+'</b></div><div><small>3 · FST B</small><b>'+result.hasil+'</b></div></div><details id="paths5"><summary>Telusuri DFA dan FST A</summary>'+detail('1. Kelompok vokal','D0 berarti belum ada vokal. Da, De, Do dan D1 berarti satu inti. D2 berarti minimal dua. Mesin memperkirakan ai, au, ei dan oi sebagai satu inti. DFA hanya berpindah keadaan.',d.steps)+detail('2. Pemilihan awalan',label+' · '+result.kaidah+'. FST A membaca kode kelas dan dua simbol awal sebelum menulis penanda. L berarti luluh dan T berarti tetap.',result.first.steps)+'</details><details id="try5"><summary>Coba kata di luar daftar</summary><p>Simulasi aturan, bukan penetapan bentuk baku. Gunakan satu kata dasar dengan 1–30 huruf. Periksa hasilnya di KBBI.</p><form id="free5"><select aria-label="Awalan simulasi"><option>meN</option><option>peN</option></select><input aria-label="Kata dasar simulasi" maxlength="30" pattern="[A-Za-z]{1,30}" required placeholder="misalnya, blok"><button class="go">Jalankan</button></form></details>'+(i<0?'<p class="caution5">Di luar daftar acuan · Hasil ini hanya prediksi aturan.</p>':'')+'<strong class="caption5">3 · FST B &nbsp; / &nbsp; Penulisan kata</strong>'
+ box.querySelector('.canvas9').before(stage)
+ $('#free5').onsubmit=e=>{e.preventDefault();const [a,k]=e.target.elements;lab(a.value,k.value.toLowerCase())}
+ if(i<0){let opt=new Option(k+' · '+a+' (simulasi)','-1');opt.disabled=true;$('#pair').add(opt)}
  $('#pair').value=i
  $('#pair').onchange=e=>lab(...data[e.target.value])
  for(const [x,y] of [['meN','pesona'],['meN','program'],['peN','program'],['meN','tik']]){
@@ -138,7 +201,7 @@ function lab(a='meN',k='pesona'){
   box.querySelector('.readout').innerHTML='<div><small>LANGKAH '+pos+' / '+steps.length+'</small><h3>'+(t?t.from+' → '+t.next+' &nbsp; · &nbsp; Baca '+t.input+', tulis '+t.output:'q0 · Siap membaca')+'</h3><p>'+note+'</p></div><div class="result9"><small>'+(end?'HASIL AKHIR':'KELUARAN')+'</small><b>'+(t?t.hasil:'ε')+'</b></div>'
   $('#backstep').disabled=$('#rewind').disabled=!pos;$('#step').disabled=end;$('#step').innerHTML=end?'Selesai':'Lanjut<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
   $('#play9').textContent=timer?'Jeda':end?'Putar lagi':'Putar'
-  box.querySelectorAll('tbody tr').forEach((r,j)=>r.classList.toggle('now',j===pos-1))
+  box.querySelectorAll('details:not(#paths5):not(#try5) tbody tr').forEach((r,j)=>r.classList.toggle('now',j===pos-1))
  }
  $('#play9').onclick=()=>{if(timer)stop();else{if(pos===steps.length)pos=0;timer=setInterval(()=>{pos++;paint()},1450)}paint()}
  $('#step').onclick=()=>{stop();pos++;paint()};$('#backstep').onclick=()=>{stop();pos--;paint()};$('#rewind').onclick=()=>{stop();pos=0;paint()}
@@ -152,8 +215,8 @@ const $=s=>document.querySelector(s),form=$('#form'),out=$('#out'),safe=t=>Strin
 const wrong={mempesona:'memesona',mengkonsumsi:'mengonsumsi',menelpon:'menelepon',mengarap:'menggarap',menghayal:'mengkhayal',mengordinasi:'mengoordinasi',mensurvei:'menyurvei',membom:'mengebom',memrogram:'memprogram',pemprogram:'pemrogram',mengritik:'mengkritik',mengkunci:'mengunci',mensintesis:'menyintesis',mencat:'mengecat',pembom:'pengebom',pentik:'pengetik'}
 const extra={mengkaji:'Kata kaji juga dapat membentuk mengaji. Periksa makna kalimat sebelum memilih bentuk.',mengaji:'Kata kaji juga dapat membentuk mengkaji. Periksa makna kalimat sebelum memilih bentuk.',mengklaim:'Kata klaim berada di luar daftar latihan. Periksa entri klaim di KBBI.',mempunyai:'Bentuk ini memuat akhiran. Pemeriksaan saat ini terbatas pada prefiks.'}
 function result([a,k,y],hint=''){
- let b=bentuk(a,k),rule=b.kaidah,cut=/^[kpts][aiueo]/.test(k)&&jumlahSuku(k)>1||a==='peN'&&k==='program',stem=cut?k.slice(1):k,pre=y.slice(0,y.length-stem.length)
- let why=cut&&k!=='program'?'Huruf '+k[0]+' pada awal kata '+k+' diikuti vokal '+k[1]+'. Huruf '+k[0]+' luluh ketika mendapat awalan '+a+'-.':jumlahSuku(k)===1?'Kata '+k+' terdiri atas satu suku kata sehingga mendapat awalan '+pre+'-.':rule+'.'
+ let b=bentuk(a,k),cut=b.tag[0]==='L',stem=cut?k.slice(1):k,pre=b.trace[0].output
+ let why=b.kaidah+'.'
  return '<article class="result '+(hint?'warn':'')+'"><div class="top"><span class="badge">'+icons[hint?9:10]+(hint?'Perlu koreksi':'Sesuai contoh')+'</span><button class="copy" data-copy="'+y+'">'+icons[8]+'Salin kata</button></div><div class="answer">'+(hint?'<del>'+safe(hint)+'</del>'+icons[7]:'')+'<strong>'+y+'</strong></div><div class="detail"><div><h3>'+icons[11]+'Pembentukan kata</h3><div class="steps"><span>'+a+'-</span> + <span>'+k+'</span> '+icons[7]+' <b>'+b.hasil+'</b></div></div><div><h3>'+icons[12]+'Mengapa begitu?</h3><p>'+why+'</p></div></div><button class="launch" data-lab="'+a+','+k+'">Telusuri transisi '+y+' →</button></article>'
 }
 function word(w){
@@ -195,7 +258,7 @@ function run(){
  let flagged=new Set(),unknown=new Set(),html=safe(v).replace(/[a-zA-Z]+/g,w=>{let k=clean(w);if(Object.hasOwn(wrong,k)||Object.hasOwn(extra,k)){flagged.add(k);return '<mark>'+w+'</mark>'}if(/^(me|pe)/.test(k)&&!data.some(r=>r[2]===k))unknown.add(k);return w})
  out.innerHTML='<p id="passage">'+html+'</p><b>'+flagged.size+' bentuk perlu ditinjau</b>'+Array.from(flagged,k=>'<div class="line">'+safe(k)+' · '+word(k)+'</div>').join('')+(unknown.size?'<details><summary>Belum diperiksa ('+unknown.size+')</summary>Kata berawal me atau pe di luar daftar, termasuk yang mungkin bukan kata berimbuhan. '+Array.from(unknown).join(', ')+'</details>':'');return}
  exportRows=v.split(/\r?\n/).filter(l=>l.trim()).map(grade)
- out.innerHTML='<b>'+exportRows.filter(r=>r[3]==='Sesuai').length+' sesuai · '+exportRows.filter(r=>r[3]==='Periksa kembali').length+' perlu koreksi · '+exportRows.filter(r=>!r[4]).length+' belum dinilai</b>'+exportRows.map(([k,a,y,t,b],i)=>'<div class="line">'+(i+1)+'. '+(k?a+'- + '+k+' → '+y+' · ':'')+'<b>'+t+'</b>'+(b&&b!==y?' ('+b+')':'')+'</div>').join('')+'<br><button id="download">Unduh hasil CSV</button>'
+ out.innerHTML='<b>'+exportRows.filter(r=>r[3]==='Sesuai').length+' sesuai · '+exportRows.filter(r=>r[3]==='Periksa kembali').length+' perlu koreksi · '+exportRows.filter(r=>!r[4]).length+' belum dinilai</b>'+exportRows.map(([k,a,y,t,b],i)=>'<div class="line">'+(i+1)+'. '+(k?a+'- + '+k+' → '+y+' · ':'')+'<b>'+t+'</b>'+(b&&b!==y?' ('+b+')<br><small>'+beda5(b,y)+'</small>':'')+'</div>').join('')+'<br><button id="download">Unduh hasil CSV</button>'
  $('#download').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeffDasar,Prefiks,Jawaban,Status,Acuan\r\n'+exportRows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='hasil-jaga.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
 }
 let answers=[],size11=5,kind11=0
