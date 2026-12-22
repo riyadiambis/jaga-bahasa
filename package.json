@@ -1,6 +1,8 @@
 {
   "name": "jaga-bahasa",
-  "version": "6.1.0",
+  "version": "6.1.1",
+  "description": "Pemeriksa kata berimbuhan meN- dan peN- berbasis finite state automata",
+  "homepage": "https://riyadiambis.github.io/jaga-bahasa/",
   "private": true,
   "type": "module",
   "scripts": { "uji": "node --test uji/*.test.mjs" }

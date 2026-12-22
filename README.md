@@ -1,59 +1,97 @@
 # JAGA Bahasa
 
-Aplikasi web untuk memeriksa dan mempelajari kata berimbuhan meN- dan peN-. Berjalan di peramban HP dan komputer, bisa dipasang di layar utama, dan tetap bisa dipakai tanpa internet setelah sekali dibuka.
+**Pemeriksa kata berimbuhan meN- dan peN- berbasis finite state automata.**
 
-Situs: https://riyadiambis.github.io/jaga-bahasa/
+[Buka aplikasi](https://riyadiambis.github.io/jaga-bahasa/) · [Coba Jejak mesin](https://riyadiambis.github.io/jaga-bahasa/#automata) · [Hasil uji](#hasil-uji) · [Cara menjalankan](#menjalankan-dan-menguji)
 
-## Isi aplikasi
+JAGA Bahasa memeriksa apakah sebuah kata berimbuhan sudah sesuai kaidah, memberi bentuk yang disarankan, dan menunjukkan alasannya huruf demi huruf. Aplikasi ini dibuat untuk pelajar, guru, dan penulis, termasuk untuk memeriksa imbuhan pada jawaban model bahasa seperti Gemini.
 
-- **Kata**: ketik kata jadi atau kata dasar. Hasilnya bentuk baku, alasannya, dan susunan katanya.
-- **Jejak mesin**: ikuti DFA, FST A, dan FST B langkah demi langkah, lengkap dengan diagramnya.
-- **Teks**: tempel tulisan, lihat kata yang perlu dikoreksi, lalu terima atau abaikan satu per satu.
-- **Kelas**: tempel jawaban siswa (`program, peN, pemrogram`), lihat kaidah yang masih lemah, unduh CSV.
-- **Latihan**: empat jenis soal dengan 5, 10, atau 15 soal.
-- **Kemajuan**: jumlah soal, ketepatan, dan penguasaan kaidah. Disimpan di perangkat pengguna saja.
+![Tampilan JAGA Bahasa: pemeriksaan kata, pemeriksaan teks, dan rekap jawaban kelas](docs/tampilan.webp)
 
-Alamat lama `#kuis`, `#artikel`, dan `#automata` tetap berlaku.
+## Keunggulan
+
+- **Alasannya terlihat.** Setiap bentuk disertai kaidah dan jalur mesin yang menghasilkannya.
+- **Hasilnya tetap.** Masukan yang sama selalu menghasilkan bentuk yang sama.
+- **Teks tidak dikirim keluar.** Mesin dan kamus berjalan di perangkat pengguna, tanpa server.
+- **Bisa tanpa internet.** Setelah sekali dibuka, aplikasi dapat dipasang di layar utama dan dipakai luring.
+- **Hati-hati menilai.** Kata yang kata dasarnya tidak dikenal ditandai "belum dikenali", bukan salah.
+
+## Fitur
+
+| Fitur | Pengguna | Kegunaan |
+|---|---|---|
+| Kata | Pelajar | Memeriksa satu kata atau membentuk kata dari kata dasar |
+| Jejak mesin | Pelajar | Mengikuti DFA, FST A, dan FST B langkah demi langkah |
+| Teks | Penulis | Menemukan kata yang perlu dikoreksi dalam tulisan, lalu menerima atau mengabaikannya |
+| Kelas | Guru | Memeriksa jawaban siswa, melihat kaidah yang masih lemah, dan mengunduh CSV |
+| Latihan | Pelajar | Mengerjakan empat jenis soal dalam paket 5, 10, atau 15 soal |
+| Kemajuan | Pelajar | Melihat ketepatan dan penguasaan kaidah, disimpan di perangkat sendiri |
 
 ## Cara kerja
 
-1. **DFA** menghitung vokal kata dasar untuk mengenali kata bersuku satu.
-2. **FST A** membaca dua huruf awal, memilih awalan, dan menentukan huruf awal luluh (L) atau tetap (T). K, P, S, T luluh di depan vokal. Pada peN-, P juga luluh di depan R (pemrogram, pemrosesan).
+**Membentuk kata**
+
+1. **DFA** menghitung vokal pada kata dasar untuk mengenali kata bersuku satu.
+2. **FST A** membaca huruf awal, memilih bentuk awalan, dan menentukan apakah huruf awal luluh atau tetap.
 3. **FST B** menulis kata jadinya huruf demi huruf.
-4. **Kamus automata** (DFA minimal) menyimpan kata dasar. Pemeriksa menelusurinya dari kata jadi kembali ke kata dasar, lalu membentuk ulang tiap calon dengan mesin di atas.
 
-Kata yang kata dasarnya tidak dikenal tidak pernah dinyatakan salah.
+Contoh: `meN- + pesona` menjadi `memesona`, karena huruf p luluh di depan vokal.
 
-## Susunan berkas
+**Memeriksa kata yang sudah jadi**
 
-```
-mesin/      automata.js (pembentuk), kamus.js (DFA kamus), periksa.js (pemeriksa)
-data/       acuan.js (203 pasangan), kata-dasar.txt, tambahan.txt
-tampilan/   layar aplikasi
-gaya/       token.css (warna, huruf), aplikasi.css
-uji/        uji otomatis dan pengukuran korpus
-```
+Imbuhan dilepas, calon kata dasarnya ditelusuri pada kamus yang disusun sebagai DFA minimal, lalu kata dibentuk ulang dan dibandingkan dengan masukan.
 
-## Menjalankan dan menguji
+![Pemeriksaan mundur pada kata mempengaruhi](docs/pemeriksaan-mundur.webp)
 
-```
-python3 -m http.server        # lalu buka http://localhost:8000
-npm run uji                   # butuh Node 20 atau lebih baru, tanpa memasang paket
-node uji/ukur.mjs <folder UD_Indonesian-GSD>
-```
+## Hasil uji
 
-## Hasil uji mesin 6.1
+Mesin pembentuk kata versi 6.1:
 
 | Data | Cocok |
 |---|---|
 | Pasangan acuan | 203 dari 203 |
 | UD Indonesian-GSD, bagian test (data pengembangan) | 115 dari 117 |
 | UD Indonesian-GSD, bagian dev (data pengembangan) | 84 dari 86 |
-| UD Indonesian-GSD, bagian train (kata baru) | 253 dari 260 (97,31%) |
+| UD Indonesian-GSD, bagian train (kata baru) | **253 dari 260 (97,31%)** |
 
-Bagian train tidak dipakai saat menyusun mesin pembentuk kata. Daftar kata utuh dan kosakata tambahan pada pemeriksa disusun setelah melihat kata di korpus ini, jadi angka cakupan pemeriksa perlu diuji lagi pada korpus lain.
+Pemeriksaan 1.194 jawaban Gemini tanpa mengetahui soal asalnya:
 
-## Batas
+| Ukuran | Versi berbasis daftar | Versi automata |
+|---|---|---|
+| Koreksi tepat pada jawaban keliru | 26 dari 67 | **48 dari 67** |
+| Jawaban benar yang keliru ditandai | 0 dari 1.127 | 0 dari 1.127 |
+
+Bagian train tidak dipakai saat menyusun mesin pembentuk kata. Sebagian kosakata pemeriksa dilengkapi setelah melihat data uji, jadi kemampuan pemeriksa masih perlu diuji pada korpus lain. Aplikasi ini juga belum diuji bersama pelajar dan guru.
+
+## Menjalankan dan menguji
+
+Aplikasi ditulis dengan HTML, CSS, dan JavaScript tanpa kerangka kerja, jadi tidak ada paket yang perlu dipasang.
+
+```bash
+git clone https://github.com/riyadiambis/jaga-bahasa.git
+cd jaga-bahasa
+python3 -m http.server        # buka http://localhost:8000
+```
+
+Uji otomatis membutuhkan Node.js 20 atau lebih baru:
+
+```bash
+npm run uji
+node uji/ukur.mjs <folder UD_Indonesian-GSD>    # ukur ulang pada korpus
+```
+
+## Susunan berkas
+
+```
+mesin/      automata.js (pembentuk), kamus.js (DFA kamus), periksa.js (pemeriksa)
+data/       pasangan acuan, kata dasar, kosakata tambahan, frekuensi
+tampilan/   layar aplikasi
+gaya/       warna, huruf, dan tata letak
+uji/        uji otomatis dan pengukuran korpus
+docs/       gambar untuk halaman ini
+```
+
+## Batasan
 
 Hanya meN- dan peN- dengan akhiran -kan, -i, -an, serta -nya, -lah, -kah, -pun, -ku, -mu. Aplikasi tidak membaca arti kalimat. Kata yang tidak ditandai belum tentu benar, jadi periksa bentuk yang meragukan di KBBI.
 
@@ -63,3 +101,8 @@ Hanya meN- dan peN- dengan akhiran -kan, -i, -an, serta -nya, -lah, -kah, -pun, 
 - `data/kata-dasar.txt`: daftar kata dasar Kateglo melalui [Sastrawi](https://github.com/sastrawi/sastrawi), CC BY-NC-SA 3.0. Berkas ini hanya boleh dipakai untuk keperluan nonkomersial dengan atribusi dan lisensi yang sama.
 - `data/frekuensi.txt`: jumlah kemunculan kata dasar di UD Indonesian-GSD r2.17, CC BY-SA 4.0. Dipakai memilih kata dasar yang wajar bila ada dua kemungkinan.
 - Huruf Bricolage Grotesque dan Instrument Sans: SIL Open Font License 1.1.
+- Kode program: belum memakai lisensi terbuka. Hubungi pengembang sebelum memakainya kembali.
+
+## Pengembang
+
+Dikembangkan oleh [Rahmat Riyadi](https://github.com/riyadiambis), Informatika, Universitas Mulawarman.
