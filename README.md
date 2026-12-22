@@ -1,12 +1,26 @@
+<p align="center">
+  <a href="https://riyadiambis.github.io/jaga-bahasa/"><img src="docs/sampul.jpg" alt="JAGA Bahasa, pemeriksa kata berimbuhan berbasis finite state automata" width="100%"></a>
+</p>
+
 # JAGA Bahasa
 
-**Pemeriksa kata berimbuhan meN- dan peN- berbasis finite state automata.**
+**Aplikasi web yang memeriksa kata berimbuhan meN- dan peN- dengan finite state automata, lalu menunjukkan alasannya huruf demi huruf.**
 
-[Buka aplikasi](https://riyadiambis.github.io/jaga-bahasa/) · [Coba Jejak mesin](https://riyadiambis.github.io/jaga-bahasa/#automata) · [Hasil uji](#hasil-uji) · [Cara menjalankan](#menjalankan-dan-menguji)
+[**Buka aplikasi**](https://riyadiambis.github.io/jaga-bahasa/) · [Coba Jejak mesin](https://riyadiambis.github.io/jaga-bahasa/#automata) · [Galeri](#galeri) · [Hasil uji](#hasil-uji) · [Cara menjalankan](#menjalankan-dan-menguji)
 
-JAGA Bahasa memeriksa apakah sebuah kata berimbuhan sudah sesuai kaidah, memberi bentuk yang disarankan, dan menunjukkan alasannya huruf demi huruf. Aplikasi ini dibuat untuk pelajar, guru, dan penulis, termasuk untuk memeriksa imbuhan pada jawaban model bahasa seperti Gemini.
+## Ringkasan
 
-![Tampilan JAGA Bahasa: pemeriksaan kata, pemeriksaan teks, dan rekap jawaban kelas](docs/tampilan.webp)
+Bentuk seperti *mempesona* dan *mengkonsumsi* masih sering dipakai, padahal bentuk bakunya *memesona* dan *mengonsumsi*. Model bahasa pun bisa keliru: dalam pengujian proyek ini, Gemini 3.5 Flash-Lite salah pada 66 dari 597 jawaban.
+
+JAGA Bahasa memeriksa kata tersebut dengan mesin kaidah, bukan tebakan. Aplikasi ini ditujukan untuk pelajar, guru, dan penulis.
+
+| | |
+|---|---|
+| **Jenis** | Aplikasi web progresif (PWA) untuk ponsel dan komputer |
+| **Teknologi** | HTML, CSS, JavaScript (ES modules), Service Worker, Node.js untuk pengujian |
+| **Inti sistem** | DFA penghitung vokal, dua FST berantai, dan kamus berbentuk DFA minimal |
+| **Kamus** | 29.613 kata dasar dalam 15.362 keadaan |
+| **Ketepatan pada kata baru** | 97,31% (253 dari 260 pasangan) |
 
 ## Keunggulan
 
@@ -15,6 +29,22 @@ JAGA Bahasa memeriksa apakah sebuah kata berimbuhan sudah sesuai kaidah, memberi
 - **Teks tidak dikirim keluar.** Mesin dan kamus berjalan di perangkat pengguna, tanpa server.
 - **Bisa tanpa internet.** Setelah sekali dibuka, aplikasi dapat dipasang di layar utama dan dipakai luring.
 - **Hati-hati menilai.** Kata yang kata dasarnya tidak dikenal ditandai "belum dikenali", bukan salah.
+
+## Galeri
+
+| Beranda | Periksa kata | Jejak mesin |
+|:---:|:---:|:---:|
+| <img src="docs/layar/hp-beranda.webp" width="250" alt="Beranda dengan kotak pencarian kata dan pintasan fitur"> | <img src="docs/layar/hp-kata.webp" width="250" alt="Hasil koreksi mempengaruhi menjadi memengaruhi"> | <img src="docs/layar/hp-jejak.webp" width="250" alt="Diagram FST B untuk kata memesona"> |
+| **Periksa teks** | **Kelas** | **Latihan** |
+| <img src="docs/layar/hp-teks.webp" width="250" alt="Lima kata yang perlu koreksi dalam satu paragraf"> | <img src="docs/layar/hp-kelas.webp" width="250" alt="Rekap jawaban siswa menurut kaidah"> | <img src="docs/layar/hp-latihan.webp" width="250" alt="Pilihan jenis dan jumlah soal"> |
+
+**Tampilan komputer**
+
+![Periksa teks di layar komputer](docs/layar/komputer-teks.webp)
+
+![Jejak mesin di layar komputer](docs/layar/komputer-jejak.webp)
+
+Isi pada gambar merupakan contoh, bukan data siswa sebenarnya.
 
 ## Fitur
 
@@ -42,6 +72,15 @@ Contoh: `meN- + pesona` menjadi `memesona`, karena huruf p luluh di depan vokal.
 Imbuhan dilepas, calon kata dasarnya ditelusuri pada kamus yang disusun sebagai DFA minimal, lalu kata dibentuk ulang dan dibandingkan dengan masukan.
 
 ![Pemeriksaan mundur pada kata mempengaruhi](docs/pemeriksaan-mundur.webp)
+
+## Tantangan dan penyelesaian
+
+| Tantangan | Penyelesaian |
+|---|---|
+| Pengguna mengetik kata jadi, sedangkan mesin bekerja dari kata dasar | Pemeriksaan mundur melalui kamus automata, lalu kata dibentuk ulang dan dibandingkan |
+| Satu kata dapat berasal dari beberapa kata dasar, seperti *mengubah* dari *ubah* atau *kubah* | Kata dasar dipilih menurut frekuensi kemunculannya di korpus |
+| *Pemrosesan* sempat ditandai keliru saat aplikasi diuji pada esai 2.820 kata | Pengecualian diganti dengan kaidah umum untuk peN- di depan gugus pr, dan tuduhan keliru pada esai itu menjadi nol |
+| Pelajar perlu tahu alasan, bukan hanya jawaban | Setiap langkah mesin ditampilkan sebagai diagram yang dapat diikuti |
 
 ## Hasil uji
 
