@@ -85,7 +85,7 @@ export function buatPemeriksa(kamus, frekuensi = new Map()) {
   const tanpaNasal = (w) => {
     if (!w.startsWith('pe')) return '';
     let ketemu = '';
-    for (const s of [w.slice(2), w[2] === 'r' ? w.slice(3) : '', w.startsWith('pel') ? w.slice(3) : '']) {
+    for (const s of [w.slice(2), w[2] === 'r' ? w.slice(3) : '', w.startsWith('pelajar') ? 'ajar' + w.slice(7) : '']) {
       if (s) telusur(akar, '', s, ['', 'an'], (d) => { if (d.length > 2 && (!ketemu || sering(d) > sering(ketemu))) ketemu = d; });
     }
     return ketemu;

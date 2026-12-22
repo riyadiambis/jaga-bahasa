@@ -48,6 +48,8 @@ test('kata dasar yang dipilih masuk akal', () => {
   const H = { mengubah: 'ubah', mengukur: 'ukur', penguraian: 'urai', penyaringan: 'saring', menguntungkan: 'untung', mengacu: 'acu', pengalaman: 'alam', memasukkan: 'masuk', memberikan: 'beri', mengarang: 'karang', mengurung: 'kurung', memangkas: 'pangkas', menari: 'tari', memakai: 'pakai', menanam: 'tanam', mengajar: 'ajar', mengirim: 'kirim' };
   for (const [w, d] of Object.entries(H)) assert.equal(periksa(w).dasar, d, w);
   assert.equal(periksa('perubahan').status, 'luar');
+  assert.equal(periksa('pelajar').status, 'luar');
+  assert.equal(periksa('pelamar').status, 'sesuai');
 });
 test('kata di luar cakupan tidak divonis salah', () => {
   for (const w of 'petani pekerja peserta merah meja pertanian sekolah meubel perjalanannya blorkum'.split(' ')) assert.notEqual(periksa(w).status, 'koreksi', w);
