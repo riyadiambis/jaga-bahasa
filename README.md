@@ -1,25 +1,64 @@
-﻿# JAGA Bahasa
+# JAGA Bahasa
 
-Latihan pembentukan kata dengan meN- dan peN- untuk pelajar dan guru. Buka index.html di peramban modern. Tidak perlu memasang paket atau memasukkan kunci API.
+Aplikasi web untuk memeriksa dan mempelajari kata berimbuhan meN- dan peN-. Berjalan di peramban HP dan komputer, bisa dipasang di layar utama, dan tetap bisa dipakai tanpa internet setelah sekali dibuka.
 
-## Penggunaan
+Situs: https://riyadiambis.github.io/jaga-bahasa/
 
-- Cek kata menampilkan jalur pembentukan kata dan contoh koreksi.
-- Cek paragraf menyoroti bentuk dari daftar koreksi terbatas. Kata tanpa penanda belum tentu benar.
-- Mode guru menerima tiga kolom tanpa judul, misalnya program, peN, pemrogram. Gunakan satu jawaban per baris. Unduh hasil sebagai CSV.
-- Kuis menyajikan lima pertanyaan acak dengan penjelasan.
+## Isi aplikasi
 
-## Cakupan
+- **Kata**: ketik kata jadi atau kata dasar. Hasilnya bentuk baku, alasannya, dan susunan katanya.
+- **Jejak mesin**: ikuti DFA, FST A, dan FST B langkah demi langkah, lengkap dengan diagramnya.
+- **Teks**: tempel tulisan, lihat kata yang perlu dikoreksi, lalu terima atau abaikan satu per satu.
+- **Kelas**: tempel jawaban siswa (`program, peN, pemrogram`), lihat kaidah yang masih lemah, unduh CSV.
+- **Latihan**: empat jenis soal dengan 5, 10, atau 15 soal.
+- **Kemajuan**: jumlah soal, ketepatan, dan penguasaan kaidah. Disimpan di perangkat pengguna saja.
 
-Daftar mencakup 199 pasangan awal dan empat contoh tambahan dari [EYD V, Pemenggalan Kata, bagian 2](https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/pemenggalan-kata/). Aplikasi tidak menilai makna kalimat. Periksa bentuk yang meragukan melalui KBBI. Teks masukan diproses secara lokal.
+Alamat lama `#kuis`, `#artikel`, dan `#automata` tetap berlaku.
 
-## Uji coba bersama pengguna
+## Cara kerja
 
-Minta peserta mencoba tanpa arahan. Gunakan contoh buatan tanpa data pribadi.
+1. **DFA** menghitung vokal kata dasar untuk mengenali kata bersuku satu.
+2. **FST A** membaca dua huruf awal, memilih awalan, dan menentukan huruf awal luluh (L) atau tetap (T).
+3. **FST B** menulis kata jadinya huruf demi huruf.
+4. **Kamus automata** (DFA minimal) menyimpan kata dasar. Pemeriksa menelusurinya dari kata jadi kembali ke kata dasar, lalu membentuk ulang tiap calon dengan mesin di atas.
 
-1. Periksa mempesona dan jelaskan alasan perubahannya.
-2. Periksa paragraf yang berisi menelpon dan mengkaji. Jelaskan perbedaan kedua tanggapan.
-3. Periksa pasangan program dengan kedua prefiks, lalu unduh CSV.
-4. Selesaikan lima soal dan jelaskan kembali satu kaidah.
+Kata yang kata dasarnya tidak dikenal tidak pernah dinyatakan salah.
 
-Catat jumlah peserta yang menyelesaikan tiap tugas tanpa bantuan, waktu, serta bagian yang membingungkan. Skor kuis saja tidak membuktikan perubahan kemampuan belajar.
+## Susunan berkas
+
+```
+mesin/      automata.js (pembentuk), kamus.js (DFA kamus), periksa.js (pemeriksa)
+data/       acuan.js (203 pasangan), kata-dasar.txt, tambahan.txt
+tampilan/   layar aplikasi
+gaya/       token.css (warna, huruf), aplikasi.css
+uji/        uji otomatis dan pengukuran korpus
+```
+
+## Menjalankan dan menguji
+
+```
+python3 -m http.server        # lalu buka http://localhost:8000
+npm run uji                   # butuh Node 20 atau lebih baru, tanpa memasang paket
+node uji/ukur.mjs <folder UD_Indonesian-GSD>
+```
+
+## Hasil uji mesin 6.0
+
+| Data | Cocok |
+|---|---|
+| Pasangan acuan | 203 dari 203 |
+| UD Indonesian-GSD, bagian test (data pengembangan) | 115 dari 117 |
+| UD Indonesian-GSD, bagian dev (data pengembangan) | 84 dari 86 |
+| UD Indonesian-GSD, bagian train (kata baru) | 253 dari 260 (97,31%) |
+
+Bagian train tidak dipakai saat menyusun mesin pembentuk kata. Daftar kata utuh dan kosakata tambahan pada pemeriksa disusun setelah melihat kata di korpus ini, jadi angka cakupan pemeriksa perlu diuji lagi pada korpus lain.
+
+## Batas
+
+Hanya meN- dan peN- dengan akhiran -kan, -i, -an, serta -nya, -lah, -kah, -pun, -ku, -mu. Aplikasi tidak membaca arti kalimat. Kata yang tidak ditandai belum tentu benar, jadi periksa bentuk yang meragukan di KBBI.
+
+## Sumber dan lisensi
+
+- Kaidah: *Tata Bahasa Baku Bahasa Indonesia* edisi keempat, dan KBBI Daring.
+- `data/kata-dasar.txt`: daftar kata dasar Kateglo melalui [Sastrawi](https://github.com/sastrawi/sastrawi), CC BY-NC-SA 3.0. Berkas ini hanya boleh dipakai untuk keperluan nonkomersial dengan atribusi dan lisensi yang sama.
+- Huruf Bricolage Grotesque dan Instrument Sans: SIL Open Font License 1.1.

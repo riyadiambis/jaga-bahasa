@@ -1,0 +1,14 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(../huruf/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(../huruf/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{
+  --judul:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;
+  --isi:'Instrument Sans',system-ui,sans-serif;
+  /* Warna kata: awalan, kata dasar, huruf luluh, akhiran */
+  --awalan:#c9503a;--dasar:#2f6aa3;--luluh:#d9ebf0;--luluh-teks:#386a79;--akhiran:#1c6a72;
+  --tinta:#14283f;--redup:#4a5e73;--garis:#d3dee6;--papan:#fff;--latar:#eef4f7;--kabut:#e6eef3;
+  --kuning:#ffd477;--kuning-muda:#ffe9b5;--mawar:#fbdcd4;--daun:#d6edda;--ungu:#dcd8f5;--air:#8ed0d8;--bata:#e8755b;
+  --ok:#dcf1e6;--ok-teks:#155c3c;--no:#fbe0d8;--no-teks:#9f321d;--info:#cfe6e9;--info-teks:#0f474e;
+  --malam:linear-gradient(160deg,#10294a 0%,#1a4a6b 55%,#1f7079 100%);
+  --pegas:linear(0,.36 8%,.86 18%,1.08 28%,1.09 34%,1.02 46%,.99 58%,1);
+  --atas:max(16px,env(safe-area-inset-top));--bawah:max(16px,env(safe-area-inset-bottom));
+}
