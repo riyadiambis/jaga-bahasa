@@ -30,7 +30,12 @@ const BUKAN_IMBUHAN = new Set(['meubel', 'mentri', 'pentungan', 'perangko', 'pen
 // Awalan bertumpuk: per- dan ber- bebas, pel- dan bel- hanya pada ajar, pe- hanya pada kerja.
 const TUMPUK = { mem: [['per'], ['ber'], ['pel', 'ajar'], ['bel', 'ajar'], ['pe', 'kerja']], pem: [['ber'], ['bel', 'ajar']] };
 
-export function buatPemeriksa(kamus) {
+// Dua kata dasar bisa menghasilkan bentuk yang sama: mengubah dari ubah atau kubah.
+// Yang dipilih kata yang lebih sering muncul. Daftar ini untuk pasangan yang frekuensinya sama atau menyesatkan.
+const UTAMA = new Set(['saring', 'kurung', 'koyak', 'nukil', 'kupas', 'aku', 'mohon', 'minta', 'kawal', 'awas', 'tuai', 'operasi', 'berangkat']);
+
+export function buatPemeriksa(kamus, frekuensi = new Map()) {
+  const sering = (d) => (frekuensi.get(d) || 0) + (UTAMA.has(d) ? 1e6 : 0);
   const { akar, maju } = kamus;
 
   // Telusuri kamus mulai dari keadaan q, terima bila sisanya kosong atau berupa akhiran.
@@ -70,16 +75,18 @@ export function buatPemeriksa(kamus) {
         if (dasar.length > 3 && b.hasil + 'an' === w) keliru.push({ ...b, akhiran: 'kan', kata: b.hasil + 'kan', sisip: true, akhiranKeliru: true });
       });
     }
-    // Utamakan kata dasar terpanjang: mempelajari dari pelajar, bukan dari ajar.
-    const urut = (x, y) => y.dasar.length - x.dasar.length;
+    const nyata = (c) => (c.tumpuk ? c.dasar.slice(c.tumpuk.length) : c.dasar);
+    // Kalau seri: m, n, ny dibaca sebagai p, t, s yang luluh, sedangkan vokal dibaca apa adanya.
+    const seri = (c) => (c.luluh ? (c.dasar[0] === 'k' ? 0 : 1) : 0.5);
+    const urut = (x, y) => sering(nyata(y)) - sering(nyata(x)) || seri(y) - seri(x) || y.dasar.length - x.dasar.length;
     return { sah: sah.sort(urut), keliru: keliru.sort((x, y) => x.sisip - y.sisip || urut(x, y)) };
   }
 
   const tanpaNasal = (w) => {
-    if (!w.startsWith('pe')) return false;
-    let ketemu = false;
+    if (!w.startsWith('pe')) return '';
+    let ketemu = '';
     for (const s of [w.slice(2), w[2] === 'r' ? w.slice(3) : '', w.startsWith('pel') ? w.slice(3) : '']) {
-      if (s) telusur(akar, '', s, ['', 'an'], (d) => { if (d.length > 2) ketemu = true; });
+      if (s) telusur(akar, '', s, ['', 'an'], (d) => { if (d.length > 2 && (!ketemu || sering(d) > sering(ketemu))) ketemu = d; });
     }
     return ketemu;
   };
@@ -92,8 +99,11 @@ export function buatPemeriksa(kamus) {
     if (TETAP_SAH.has(w)) return { status: 'khusus', catatan: 'Bentuk ini sudah baku, tetapi awalannya bertumpuk dengan ke-.' };
     if (!/^(me|pe)/.test(w)) return { status: 'luar', catatan: 'Kata ini tidak berawalan meN- atau peN-.' };
     const { sah, keliru } = calon(w);
-    if (sah.length) return { status: 'sesuai', ...sah[0], lain: sah.slice(1) };
-    if (tanpaNasal(w)) return { status: 'luar', catatan: 'Awalannya pe- atau per-, bukan peN-. Tidak ada huruf yang berubah.' };
+    const lain = tanpaNasal(w);
+    // perubahan berasal dari per- + ubah, bukan peN- + rubah.
+    const bukan = lain && (!sah.length || (sah[0].alomorf === 'pe' && sering(lain) > sering(sah[0].dasar)));
+    if (sah.length && !bukan) return { status: 'sesuai', ...sah[0], lain: sah.slice(1) };
+    if (bukan) return { status: 'luar', catatan: 'Awalannya pe- atau per-, bukan peN-. Tidak ada huruf yang berubah.' };
     if (keliru.length) return { status: 'koreksi', ...keliru[0], lain: keliru.slice(1) };
     return null;
   }

@@ -55,7 +55,7 @@ function kenalan() {
 // ---------- beranda ----------
 function beranda() {
   const hariKe = Math.floor(Date.now() / 864e5), h = ACUAN[(hariKe * 37) % ACUAN.length], b = bentuk(h[0], h[1]), r = ringkas(), p = r.persen ?? 0;
-  const kd = [['K, P, S, T luluh', 'meN', 'pukul', '#14283f', '#fff', '32px 32px 10px 32px'], ['Gugus konsonan utuh', 'meN', 'kritik', '#cfe6e9', '#0f474e', '32px'], ['Satu suku kata', 'meN', 'cat', '#c04a33', '#fff', '10px 32px 32px 32px'], ['Huruf lain tetap', 'meN', 'unduh', '#ffe9b5', '#14283f', '32px'], ['Program itu khusus', 'peN', 'program', '#dcd8f5', '#2b2560', '32px 10px 32px 32px']];
+  const kd = [['K, P, S, T luluh', 'meN', 'pukul', '#14283f', '#fff', '32px 32px 10px 32px'], ['Gugus konsonan utuh', 'meN', 'kritik', '#cfe6e9', '#0f474e', '32px'], ['Satu suku kata', 'meN', 'cat', '#c04a33', '#fff', '10px 32px 32px 32px'], ['Huruf lain tetap', 'meN', 'unduh', '#ffe9b5', '#14283f', '32px'], ['PR luluh pada peN-', 'peN', 'proses', '#dcd8f5', '#2b2560', '32px 10px 32px 32px']];
   const riw = baca('riwayat');
   return `<section class="kol"><header class="kepala"><div class="baris"><div style="display:flex;align-items:center;gap:10px;font:700 1.12rem var(--judul)">${logo()}JAGA Bahasa</div><a class="bulat" href="#tentang" aria-label="Tentang dan hasil riset">${ikon('info')}</a></div><h1 style="margin:20px 0 18px;font-size:2.25rem">Kata apa yang<br>bikin kamu ragu?</h1>${cari('b1', 'Kata yang mau dicek', 'kuning')}</header>
   <div class="lembaran"><div class="pintas">${[['kata', 'cek', 'Cek kata', '--mawar'], ['teks', 'teks', 'Teks', '--kuning-muda'], ['kelas', 'kelas', 'Kelas', '--daun'], ['latihan', 'latihan', 'Latihan', '--ungu']].map(([k, g, t, w]) => `<a href="#${k}"><span style="background:var(${w})"><img src="gambar/${g}.webp" alt=""></span>${t}</a>`).join('')}</div>
@@ -104,7 +104,7 @@ function panel() {
   if (tabKata === 'lain') return kataLain();
   if (tabKata === 'jejak') return jejak();
   const acuan = ACUAN.some((x) => x[1] === c.dasar && x[0] === c.awalan), lain = [...new Set((r.lain || []).map((x) => x.kata).filter((x) => x && x !== c.kata))].slice(0, 3);
-  return `<div class="kotak" style="--p:${(c.kata || c.hasil).length + (c.luluh ? 4.5 : 3) + (c.akhiran ? 1 : 0) + (c.klitik ? 1 : 0)}">${susun(c)}<div class="dua"><div><small>Kata dasar</small><b>${c.dasar}</b></div><div><small>Awalan</small><b>${c.awalan}- jadi ${c.alomorf}-</b></div>${c.akhiran || c.klitik ? `<div><small>Akhiran</small><b>-${[c.akhiran, c.klitik].filter(Boolean).join(', -')}</b></div>` : ''}</div></div>
+  return `<div class="kotak" style="--p:${(c.kata || c.hasil).length + (c.luluh ? 4.5 : 3) + (c.akhiran ? 1 : 0) + (c.klitik ? 1 : 0)}">${susun(c)}<div class="dua"><div><small>Kata dasar</small><b>${c.tumpuk ? c.dasar.slice(c.tumpuk.length) : c.dasar}</b></div><div><small>Awalan</small><b>${c.tumpuk ? `${c.awalan}- dan ${c.tumpuk}-` : `${c.awalan}- jadi ${c.alomorf}-`}</b></div>${c.akhiran || c.klitik ? `<div><small>Akhiran</small><b>-${[c.akhiran, c.klitik].filter(Boolean).join(', -')}</b></div>` : ''}</div></div>
   <div class="aturan"><span>${c.akhiranKeliru ? 'Pasangan akhiran' : KAIDAH[c.kaidah]}</span><a class="bulat gelap" href="#latihan" aria-label="Latih kaidah ini">${ikon('atas')}</a></div>
   ${lain.length && r.status === 'koreksi' ? `<p style="margin-top:14px">Bisa juga maksudmu ${lain.map((x) => `<a href="#kata/${x}">${x}</a>`).join(' atau ')}.</p>` : ''}
   ${r.status === 'dasar' && !acuan ? `<p class="redup" style="margin-top:14px">Bentuk ini hasil kaidah. Belum tentu katanya lazim dipakai, jadi cek dulu di KBBI.</p>` : ''}
@@ -161,6 +161,12 @@ function nilai(b) {
   const c = bentuk(awalan, dasar);
   return { dasar, awalan, jawab, benar: c.hasil, kaidah: c.kaidah, status: jawab === c.hasil ? 'Sesuai' : 'Periksa kembali' };
 }
+// Tulisan panjang yang tidak sengaja ditempel di Kelas. Baris jawaban yang sah tidak ikut dibawa.
+function tulisanDi(isi) {
+  const b = isi.split(/\r?\n/).filter((x) => x.trim()), bukan = b.filter((x) => nilai(x).status === 'Format keliru');
+  return bukan.length && bukan.some((x) => x.trim().split(/\s+/).length > 7) ? bukan.join('\n\n') : '';
+}
+function bukaTulisan(t) { abaikan.clear(); pilih = 0; teks = t.slice(0, 50000); simpan('teks', teks); pergi('teks'); setTimeout(() => beriKabar('Ini tulisan, jadi dibuka di Periksa teks'), 80); }
 function layarKelas() {
   barisKelas = kelas.split(/\r?\n/).filter((b) => b.trim()).map(nilai);
   const dinilai = barisKelas.filter((r) => r.benar), ok = dinilai.filter((r) => r.status === 'Sesuai').length, g = {};
@@ -168,7 +174,7 @@ function layarKelas() {
   const batang = Object.entries(g).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 4), tampilkan = barisKelas.map((r, i) => ({ ...r, no: i + 1 })).filter((r) => saring === 'semua' || r.status !== 'Sesuai');
   return `<section class="kelas kol"><header class="kepala"><div class="baris"><h1>Kelas</h1><div style="display:flex;gap:8px"><button class="bulat" data-aksi="csv" aria-label="Unduh CSV" ${barisKelas.length ? '' : 'disabled'}>${ikon('unduh')}</button><button class="bulat kuning" data-aksi="tempel" aria-label="Tempel jawaban">${ikon('tempel')}</button></div></div><div class="angka"><div style="flex:none"><div class="besar">${ok}/${dinilai.length}</div><div style="margin-top:4px">jawaban sesuai</div></div><div class="batang">${batang.map(([k, z]) => `<div><b>${z[0]}/${z[1]}</b><i style="height:${Math.max(8, 88 * z[0] / z[1])}px;background:var(${z[0] === z[1] ? '--air' : z[0] ? '--kuning' : '--bata'})"></i><small>${PENDEK[k]}</small></div>`).join('')}</div></div></header>
   <div class="lembaran"><div class="baris"><h2>Jawaban siswa</h2><div class="saring">${[['semua', 'Semua'], ['keliru', 'Perlu dicek']].map(([k, t]) => `<button data-aksi="saring" data-k="${k}" aria-pressed="${saring === k}">${t}</button>`).join('')}</div></div>
-  <div class="riwayat" style="margin-top:8px">${tampilkan.map((r) => { const v = r.status === 'Sesuai' ? '--ok' : r.status === 'Periksa kembali' ? '--no' : '--info'; return `<div><i style="background:var(${v});color:var(${v}-teks);${r.status === 'Sesuai' ? 'border-radius:50%' : ''}">${r.no}</i><span>${aman(r.jawab || r.asli)}${r.dasar ? `<small class="redup" style="display:block;font-weight:500">${r.awalan}- + ${r.dasar}</small>` : ''}</span><small style="color:var(${v}-teks)">${r.status === 'Periksa kembali' ? r.benar : r.status}</small></div>`; }).join('') || `<p class="redup" style="padding:20px 0">${barisKelas.length ? 'Semua jawaban sesuai.' : 'Belum ada jawaban. Ketuk tombol tempel di kanan atas.'}</p>`}</div></div></section>`;
+  <div class="riwayat" style="margin-top:8px">${tampilkan.map((r) => { const v = r.status === 'Sesuai' ? '--ok' : r.status === 'Periksa kembali' ? '--no' : '--info'; return `<div><i style="background:var(${v});color:var(${v}-teks);${r.status === 'Sesuai' ? 'border-radius:50%' : ''}">${r.no}</i><span>${aman(r.jawab || r.asli)}${r.dasar ? `<small class="redup" style="display:block;font-weight:500">${r.awalan}- + ${r.dasar}</small>` : ''}</span><small style="color:var(${v}-teks)">${r.status === 'Periksa kembali' ? r.benar : r.status === 'Format keliru' ? 'Bukan baris jawaban' : r.status}</small></div>`; }).join('') || `<p class="redup" style="padding:20px 0">${barisKelas.length ? 'Semua jawaban sesuai.' : 'Belum ada jawaban. Ketuk tombol tempel di kanan atas.'}</p>`}</div></div></section>`;
 }
 function unduhCSV() {
   const isi = '\ufeffNo,Dasar,Prefiks,Jawaban,Status,Bentuk baku,Kaidah\r\n' + barisKelas.map((r, i) => [i + 1, r.dasar || '', r.awalan || '', r.jawab || '', r.status, r.benar || '', KAIDAH[r.kaidah] || ''].map((x) => (/,/.test(x) ? `"${x}"` : x)).join(',')).join('\r\n');
@@ -227,7 +233,7 @@ function tentang() {
   <section class="papan"><h2>Cara kerja mesinnya</h2><p><b>DFA</b> menghitung vokal untuk mengenali kata bersuku satu.</p><p><b>FST A</b> membaca dua huruf awal, lalu memilih awalan dan menentukan huruf itu luluh atau tetap.</p><p><b>FST B</b> menulis kata jadinya huruf demi huruf.</p><p><b>Kamus automata</b> berisi ${kamus.jumlahKata.toLocaleString('id')} kata dasar dalam ${kamus.jumlahKeadaan.toLocaleString('id')} keadaan. Pemeriksa menelusurinya dari kata jadi kembali ke kata dasar.</p><a class="tbl lembut" style="margin-top:16px" href="#automata">Lihat mesinnya bekerja</a></section>
   <section class="papan"><h2>Hasil uji mesin ${VERSI}</h2>${ukur('Pasangan acuan', 100, '203 dari 203')}${ukur('Kata baru dari korpus', 97.31, '253 dari 260')}<p class="redup" style="margin-top:14px">Kata baru diambil dari bagian latih korpus UD Indonesian-GSD r2.17 dan tidak dipakai saat menyusun mesin pembentuk kata. Tiga dari tujuh yang tidak cocok adalah bentuk tidak baku di korpusnya.</p></section>
   <section class="papan"><h2>Batas aplikasi</h2><ul><li>Hanya memeriksa meN- dan peN-, dengan akhiran -kan, -i, dan -an.</li><li>Tidak membaca arti kalimat.</li><li>Kata yang tidak ditandai belum tentu benar. Untuk kepastian, cek KBBI.</li></ul></section>
-  <section class="papan"><h2>Sumber</h2><p>Kaidah: Tata Bahasa Baku Bahasa Indonesia edisi keempat. Kata dasar: Kateglo melalui Sastrawi, lisensi CC BY-NC-SA 3.0, ditambah beberapa kata. Huruf: Bricolage Grotesque dan Instrument Sans, lisensi OFL.</p><p>Teks, jawaban, dan riwayatmu disimpan di perangkat ini saja.</p></section></section>`;
+  <section class="papan"><h2>Sumber</h2><p>Kaidah: Tata Bahasa Baku Bahasa Indonesia edisi keempat. Kata dasar: Kateglo melalui Sastrawi, lisensi CC BY-NC-SA 3.0, ditambah beberapa kata. Frekuensi kata: UD Indonesian-GSD, lisensi CC BY-SA 4.0. Huruf: Bricolage Grotesque dan Instrument Sans, lisensi OFL.</p><p>Teks, jawaban, dan riwayatmu disimpan di perangkat ini saja.</p></section></section>`;
 }
 
 // ---------- pengatur layar ----------
@@ -256,7 +262,7 @@ function tampil() {
 function segar() { const n = $('.naskah')?.scrollTop, g = $('.temuan .geser')?.scrollLeft, y = scrollY; layar.innerHTML = LAYAR[kini](); if (n) $('.naskah').scrollTop = n; if (g && $('.temuan .geser')) $('.temuan .geser').scrollLeft = g; scrollTo(0, y); }
 
 function bukaLembar(judul, ket, nilaiAwal, tombol, contoh, selesai) {
-  lembar.innerHTML = `<form method="dialog"><label for="isian">${judul}</label><p>${ket}</p><textarea id="isian" maxlength="25000" spellcheck="false" autocapitalize="none">${aman(nilaiAwal)}</textarea><button class="tbl" value="ya">${tombol}</button><div class="berdua" style="margin-top:8px"><button type="button" class="tbl lembut" data-contoh>Isi contoh</button><button type="button" class="tbl lembut" data-kosong>Kosongkan</button></div></form>`;
+  lembar.innerHTML = `<form method="dialog"><label for="isian">${judul}</label><p>${ket}</p><textarea id="isian" maxlength="50000" placeholder="Tempel di sini" spellcheck="false" autocapitalize="none">${aman(nilaiAwal)}</textarea><button class="tbl" value="ya">${tombol}</button><div class="berdua" style="margin-top:8px"><button type="button" class="tbl lembut" data-contoh>Isi contoh</button><button type="button" class="tbl lembut" data-kosong>Kosongkan</button></div></form>`;
   $('[data-contoh]', lembar).onclick = () => { $('#isian').value = contoh; };
   $('[data-kosong]', lembar).onclick = () => { $('#isian').value = ''; $('#isian').focus(); };
   lembar.onclose = () => { if (lembar.returnValue === 'ya') selesai($('#isian').value); };
@@ -285,7 +291,7 @@ const AKSI = {
   semua() { const { potong, temu } = urai(), s = temu.filter((x) => x.r.status === 'koreksi'); s.forEach((x) => { potong[x.i] = samakan(x.t, x.r.kata); }); pilih = 0; gantiTeks(potong.join(''), `${s.length} kata dibetulkan`); },
   async salinTeks() { beriKabar(teks && await salinTeks(teks) ? 'Teks tersalin' : 'Belum ada teks yang disalin'); },
   ubahTeks() { bukaLembar('Ubah teks', 'Tempel tulisanmu. Teks tidak dikirim ke mana pun.', teks, 'Periksa', CONTOH_TEKS, (v) => { abaikan.clear(); pilih = 0; gantiTeks(v); }); },
-  tempel() { bukaLembar('Tempel jawaban siswa', 'Satu baris satu jawaban: kata dasar, awalan, jawaban. Bisa juga disalin dari lembar kerja.', kelas, 'Periksa jawaban', CONTOH_KELAS, (v) => { kelas = v; simpan('kelas', v); saring = 'semua'; segar(); }); },
+  tempel() { bukaLembar('Tempel jawaban siswa', 'Satu baris satu jawaban, misalnya: program, peN, pemrogram. Untuk esai atau paragraf, pakai Periksa teks.', kelas === CONTOH_KELAS ? '' : kelas, 'Periksa jawaban', CONTOH_KELAS, (v) => { if (!v.trim() && kelas === CONTOH_KELAS) return; const t = tulisanDi(v); if (t) { bukaTulisan(t); return; } kelas = v; simpan('kelas', v); saring = 'semua'; segar(); }); },
   csv() { unduhCSV(); beriKabar('Berkas CSV diunduh'); },
   saring(d) { saring = d.k; segar(); },
   jenis(d) { jenis = +d.i; segar(); $(`[data-aksi=jenis][data-i="${d.i}"]`).focus({ preventScroll: true }); },
@@ -301,7 +307,7 @@ document.addEventListener('click', (e) => { const t = e.target.closest('[data-ak
 document.addEventListener('submit', (e) => {
   if (e.target.matches('[data-cari]')) {
     e.preventDefault(); const w = e.target.kata.value.trim().toLowerCase(); if (!w) return;
-    if (/^[a-z]+$/.test(w)) pergi('kata/' + w); else { siapkanKata(w); tabKata = 'susun'; if (kini === 'kata') { $('#kereta').innerHTML = $('#tetes').innerHTML = ''; $('#isiKata').innerHTML = isiKata(); } else pergi('kata'); }
+    if (/^[a-z]+$/.test(w)) pergi('kata/' + w); else if (w.split(/\s+/).length > 2) bukaTulisan(e.target.kata.value.trim()); else { siapkanKata(w); tabKata = 'susun'; if (kini === 'kata') { $('#kereta').innerHTML = $('#tetes').innerHTML = ''; $('#isiKata').innerHTML = isiKata(); } else pergi('kata'); }
   }
   if (e.target.matches('[data-simulasi]')) {
     e.preventDefault(); const k = e.target.k.value.trim().toLowerCase(), c = bentuk(e.target.a.value, k), dikenal = kamus.ada(k);
@@ -320,8 +326,10 @@ async function siapkan() {
     layar.innerHTML = '<section class="maju"><h1>Kamus belum terunduh</h1><p style="margin:0 6px 16px">Periksa koneksi internetmu, lalu coba lagi. Setelah sekali terbuka, aplikasi bisa dipakai tanpa internet.</p><button class="tbl" onclick="location.reload()">Coba lagi</button></section>';
     return;
   }
-  periksa = buatPemeriksa(kamus);
+  const frekuensi = await ambil('frekuensi').catch(() => []);
+  periksa = buatPemeriksa(kamus, new Map(frekuensi.map((b) => b.split(' ')).map(([w, n]) => [w, +n])));
   teks = baca('teks') ?? CONTOH_TEKS; kelas = baca('kelas') ?? CONTOH_KELAS;
+  if (tulisanDi(kelas)) { kelas = CONTOH_KELAS; simpan('kelas', null); }
   tampil();
   if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

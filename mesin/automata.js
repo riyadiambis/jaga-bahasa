@@ -2,13 +2,12 @@
 // Tiga automata berurutan: DFA (jumlah vokal) -> FST A (pilih awalan) -> FST B (tulis kata).
 // Tidak ada pencarian kata di sini. Kamus hanya dipakai di periksa.js.
 
-export const VERSI = '6.0';
+export const VERSI = '6.1';
 const ABC = [...'abcdefghijklmnopqrstuvwxyz'];
 const vokal = (x) => 'aiueo'.includes(x);
 
 // Kata yang menyimpang dari kaidah umum.
 const KHUSUS = new Map([
-  ['peN:program', 'EX'],
   ['meN:pertinggi', 'PER'], ['meN:pertegas', 'PER'], ['meN:perdalam', 'PER'],
   ['meN:peroleh', 'PER'], ['meN:perhatikan', 'PER'],
   // ai pada klaim dibaca satu bunyi. KBBI: mengeklaim.
@@ -42,7 +41,7 @@ for (const awalan of ['meN', 'peN']) {
   for (const n of ['', 'm', 'n', 'ny', 'ng', 'nge']) {
     for (const op of ['T', 'L']) panah(B, 'q0', `${op}(${akar + n})`, op === 'L' ? 'qL' : 'qS', [akar + n]);
   }
-  for (const kelas of ['ONE', 'MANY', awalan === 'peN' ? 'EX' : 'PER']) {
+  for (const kelas of ['ONE', 'MANY', ...(awalan === 'meN' ? ['PER'] : [])]) {
     const q1 = awalan + '/' + kelas;
     panah(A, 'awal', q1, q1);
     for (const x of ABC) {
@@ -50,7 +49,8 @@ for (const awalan of ['meN', 'peN']) {
       panah(A, q1, x, q2);
       for (const y of [...ABC, '#']) {
         const satuSuku = kelas === 'ONE' && !(x === 's' && y !== '#' && !vokal(y));
-        const luluh = kelas === 'EX' || (kelas === 'MANY' && 'kpts'.includes(x) && vokal(y));
+        // k, p, t, s luluh di depan vokal. Pada peN-, p juga luluh di depan r: pemrogram, pemrosesan, pemrakarsa.
+        const luluh = kelas === 'MANY' && (('kpts'.includes(x) && vokal(y)) || (awalan === 'peN' && x === 'p' && y === 'r'));
         const nasal = satuSuku ? 'nge' : vokal(x) || 'ghkqx'.includes(x) ? 'ng' : 'pbfv'.includes(x) ? 'm'
           : x === 's' && luluh ? 'ny' : 'stcdjz'.includes(x) ? 'n' : '';
         panah(A, q2, y, y === '#' ? 'akhir' : 'salin', [`${luluh ? 'L' : 'T'}(${akar + nasal})`, x, y]);
@@ -83,7 +83,7 @@ export function bentuk(awalan, dasar, pilihan = {}) {
   const penanda = a.keluar[0];
   const b = jalankan(B, 'q0', a.keluar);
   const luluh = penanda[0] === 'L';
-  const kaidah = khusus && khusus !== 'ONE' ? 'khusus' : kelas === 'ONE' && penanda.includes('nge') ? 'satu'
+  const kaidah = khusus && khusus !== 'ONE' ? 'khusus' : luluh && !vokal(dasar[1]) ? 'pr' : kelas === 'ONE' && penanda.includes('nge') ? 'satu'
     : luluh ? 'luluh' : dasar.length > 1 && !vokal(dasar[0]) && !vokal(dasar[1]) && !/^(ng|ny|sy|kh)/.test(dasar) ? 'gugus' : 'tetap';
   return {
     hasil: b.keluar.join(''), awalan, dasar, kelas, penanda, luluh, kaidah,

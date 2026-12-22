@@ -2,12 +2,12 @@
 // Pakai: node uji/ukur.mjs <folder UD_Indonesian-GSD> [--rinci]
 import fs from 'node:fs';
 import { bentuk } from '../mesin/automata.js';
-import { kamusUji } from './bantu.mjs';
+import { kamusUji, frekuensiUji } from './bantu.mjs';
 import { buatPemeriksa } from '../mesin/periksa.js';
 import { ACUAN } from '../data/acuan.js';
 import { bentukSalah } from './bantu.mjs';
 const dir = process.argv[2], rinci = process.argv.includes('--rinci');
-const kamus = kamusUji(), periksa = buatPemeriksa(kamus);
+const kamus = kamusUji(), periksa = buatPemeriksa(kamus, frekuensiUji());
 console.log('kamus', kamus.jumlahKata, 'kata,', kamus.jumlahKeadaan, 'keadaan');
 const sudah = new Set(ACUAN.map((r) => r[1])), persen = (a, b) => `${a}/${b} (${(100 * a / b).toFixed(2)}%)`;
 const ABLASI = { lengkap: {}, tanpaDFA: { tanpaDFA: true }, tanpaKhusus: { tanpaKhusus: true }, tanpaLuluh: { tanpaLuluh: true } };

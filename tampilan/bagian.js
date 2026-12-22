@@ -18,9 +18,9 @@ export function kue(warna, n = 10, a = 4) {
 }
 
 export const KAIDAH = {
-  luluh: 'Peluluhan K, P, S, T', gugus: 'Gugus konsonan', satu: 'Satu suku kata', tetap: 'Huruf awal tetap', khusus: 'Pengecualian', tumpuk: 'Awalan bertumpuk',
+  luluh: 'Peluluhan K, P, S, T', gugus: 'Gugus konsonan', satu: 'Satu suku kata', tetap: 'Huruf awal tetap', pr: 'PR pada peN-', khusus: 'Pengecualian', tumpuk: 'Awalan bertumpuk',
 };
-export const PENDEK = { luluh: 'Luluh', gugus: 'Gugus', satu: '1 suku', tetap: 'Tetap', khusus: 'Khusus', tumpuk: 'Tumpuk' };
+export const PENDEK = { luluh: 'Luluh', gugus: 'Gugus', satu: '1 suku', tetap: 'Tetap', pr: 'PR', khusus: 'Khusus', tumpuk: 'Tumpuk' };
 export function sebab(c) {
   const h = c.dasar[0].toUpperCase();
   const s = {
@@ -28,7 +28,8 @@ export function sebab(c) {
     gugus: `${c.dasar.slice(0, 2).toUpperCase()} adalah gugus konsonan, jadi huruf ${h} tetap.`,
     satu: `Kata ${c.dasar} hanya satu suku kata, jadi memakai ${c.alomorf}-.`,
     tetap: `Huruf awal ${h} tidak luluh. Awalannya jadi ${c.alomorf}-.`,
-    khusus: c.luluh ? `Kata ${c.dasar} dengan ${c.awalan}- dikecualikan. Huruf ${h} luluh.` : `Kata ${c.dasar} dikecualikan. Huruf ${h} tetap.`,
+    pr: 'Pada peN-, huruf P luluh di depan R. Pada meN-, huruf P tetap.',
+    khusus: `Kata ${c.dasar} sudah berawalan per-. Huruf ${h} tetap.`,
     tumpuk: `Awalan ${c.awalan}- bertemu ${c.tumpuk}-. Huruf ${h} tetap.`,
   }[c.kaidah];
   return c.akhiranKeliru ? `Awalan meN- berpasangan dengan akhiran -kan, bukan -an.` : s;

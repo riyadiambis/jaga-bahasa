@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bentuk } from '../mesin/automata.js';
 import { buatPemeriksa } from '../mesin/periksa.js';
-import { kamusUji, bentukSalah } from './bantu.mjs';
+import { kamusUji, frekuensiUji, bentukSalah } from './bantu.mjs';
 import { ACUAN } from '../data/acuan.js';
-const kamus = kamusUji(), periksa = buatPemeriksa(kamus);
+const kamus = kamusUji(), periksa = buatPemeriksa(kamus, frekuensiUji());
 
 test('203 pasangan acuan terbentuk tepat', () => {
   for (const [a, k, y] of ACUAN) assert.equal(bentuk(a, k).hasil, y);
@@ -37,6 +37,17 @@ test('koreksi yang diharapkan', () => {
 });
 test('kata benar dengan akhiran dan awalan bertumpuk', () => {
   for (const w of 'mengirimkan menuliskan mempelajari memperbaiki penulisan pembelajaran pengiriman menggunakan menyetujui mempekerjakan memberlakukan pemberdayaan mengetahui menyanyikan membacanya'.split(' ')) assert.ok(['sesuai', 'khusus'].includes(periksa(w).status), w + ' ' + periksa(w).status);
+});
+test('P luluh di depan R hanya pada peN-', () => {
+  for (const [k, y] of [['program', 'pemrogram'], ['proses', 'pemroses'], ['prakarsa', 'pemrakarsa'], ['produksi', 'pemroduksi'], ['protes', 'pemrotes']]) assert.equal(bentuk('peN', k).hasil, y); // KBBI
+  assert.equal(bentuk('meN', 'proses').hasil, 'memproses');
+  assert.equal(periksa('pemrosesan').status, 'sesuai');
+  assert.equal(periksa('pemprosesan').kata, 'pemrosesan');
+});
+test('kata dasar yang dipilih masuk akal', () => {
+  const H = { mengubah: 'ubah', mengukur: 'ukur', penguraian: 'urai', penyaringan: 'saring', menguntungkan: 'untung', mengacu: 'acu', pengalaman: 'alam', memasukkan: 'masuk', memberikan: 'beri', mengarang: 'karang', mengurung: 'kurung', memangkas: 'pangkas', menari: 'tari', memakai: 'pakai', menanam: 'tanam', mengajar: 'ajar', mengirim: 'kirim' };
+  for (const [w, d] of Object.entries(H)) assert.equal(periksa(w).dasar, d, w);
+  assert.equal(periksa('perubahan').status, 'luar');
 });
 test('kata di luar cakupan tidak divonis salah', () => {
   for (const w of 'petani pekerja peserta merah meja pertanian sekolah meubel perjalanannya blorkum'.split(' ')) assert.notEqual(periksa(w).status, 'koreksi', w);
