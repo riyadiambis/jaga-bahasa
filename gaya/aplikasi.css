@@ -209,8 +209,10 @@ dialog label{display:block;font:800 1.62rem/1.1 var(--judul);letter-spacing:-.02
 dialog textarea{background:#f7fafb;color:var(--tinta);width:100%;height:min(44dvh,340px);padding:14px 16px;margin:10px 0 14px;border:1.5px solid #8496a8;border-radius:22px;resize:vertical;line-height:1.5;font-size:1.06rem}
 .berdua{display:flex;gap:8px}
 
-@media (max-width:374px){#menu{left:12px;right:12px}#menu a{min-width:40px}#menu [aria-current]{flex-basis:124px}.tab button{padding:0 4px}.angka{gap:12px}.angka .besar{font-size:2.9rem}.pintas{gap:8px}.lembaran{padding-inline:16px}.geser{margin-inline:-16px;padding-inline:16px}}
+@media (max-width:399px){#menu{left:12px;right:12px}#menu a{min-width:40px}#menu [aria-current]{flex-basis:124px}.tab button{padding:0 4px}.angka{gap:12px}.angka .besar{font-size:2.9rem}.pintas{gap:8px}.lembaran{padding-inline:16px}.geser{margin-inline:-16px;padding-inline:16px}}
 /* Tablet dan komputer: menu pindah ke samping */
+/* gambar laut harus selalu selebar layar */
+@media (min-width:413px) and (max-width:839px){.laut{background-position:82% -48px}.sambut.laut{background-size:1500px auto;background-position:82% 24vh}}
 @media (min-width:840px){
   body{padding-left:216px}
   #menu{inset:0 auto 0 0;width:216px;max-width:none;margin:0;padding:96px 14px 20px;border-radius:0;box-shadow:none;border-right:1px solid var(--garis);flex-direction:column;background:#fff url(../gambar/ikon-192.png) 24px 24px/44px no-repeat}
