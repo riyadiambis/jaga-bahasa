@@ -1,6 +1,6 @@
 {
   "name": "jaga-bahasa",
-  "version": "6.2.0",
+  "version": "6.2.1",
   "description": "Pemeriksa kata berimbuhan meN- dan peN- berbasis finite state automata",
   "homepage": "https://riyadiambis.github.io/jaga-bahasa/",
   "private": true,

@@ -208,7 +208,7 @@ function contohSoal() {
   <h2 style="margin-top:26px">Paling perlu dilatih</h2>${lemah.length ? lemah.map(([n, p]) => `<div class="ukur"><p><span>${KAIDAH[n]}</span><span>${p}%</span></p><i style="--p:${p}%;--c:${p < 60 ? '#d8573c' : '#1f8078'}"></i></div>`).join('') : '<p class="redup">Setelah latihan pertama, kaidah yang masih lemah muncul di sini.</p>'}</aside>`;
 }
 function latihan() {
-  return `<section class="kelas kol"><header class="kepala"><h1>Latihan</h1><p style="margin-top:8px">Pilih jenis soalnya. Hasilnya tersimpan di perangkatmu.</p></header><div class="lembaran duapanel"><div><div class="pilih">${JENIS.map(([n, t], i) => `<button data-aksi="jenis" data-i="${i}" aria-pressed="${jenis === i}"><b>${n}</b>${t}</button>`).join('')}</div><h2 class="judulan">Jumlah soal</h2><div class="cip">${[5, 10, 15].map((n) => `<button data-aksi="banyak" data-n="${n}" aria-pressed="${banyak === n}">${n}</button>`).join('')}</div><div style="margin-top:26px"><button class="tbl" data-aksi="mulai">Mulai latihan</button></div></div>${contohSoal()}</div></section>`;
+  return `<section class="kelas kol"><header class="kepala"><div class="baris" style="justify-content:flex-start"><a class="bulat balik" href="#beranda" aria-label="Kembali ke Beranda">${ikon('kembali')}</a><h1>Latihan</h1></div><p style="margin-top:8px">Pilih jenis soalnya. Hasilnya tersimpan di perangkatmu.</p></header><div class="lembaran duapanel"><div><div class="pilih">${JENIS.map(([n, t], i) => `<button data-aksi="jenis" data-i="${i}" aria-pressed="${jenis === i}"><b>${n}</b>${t}</button>`).join('')}</div><h2 class="judulan">Jumlah soal</h2><div class="cip">${[5, 10, 15].map((n) => `<button data-aksi="banyak" data-n="${n}" aria-pressed="${banyak === n}">${n}</button>`).join('')}</div><div style="margin-top:26px"><button class="tbl" data-aksi="mulai">Mulai latihan</button></div></div>${contohSoal()}</div></section>`;
 }
 function kuis() {
   if (!Q) return latihan();
@@ -233,9 +233,9 @@ function hasil() {
 let hariPilih = 6;
 function kemajuan() {
   const r = ringkas(), top = Math.max(1, ...r.hari.map((h) => h.v)), k = Object.entries(r.kaidah).map(([n, z]) => [n, Math.round(100 * z[0] / z[1]), z[1]]).sort((a, b) => b[1] - a[1]);
-  return `<section class="maju kol" style="display:block"><h1>Kemajuanmu</h1><section class="papan gelap"><div class="baris" style="align-items:flex-end"><div><div class="besar" style="font-size:3.1rem">${r.total}</div>soal pekan ini</div>${r.persen === null ? '' : `<span class="cap" style="background:var(--kuning);color:var(--tinta)">${r.persen}% tepat</span>`}</div><div class="batang">${r.hari.map((h, i) => `<button data-aksi="hari" data-i="${i}" aria-label="${h.t}: ${h.v} soal"><b>${i === hariPilih ? h.v : ''}</b><i class="${i === hariPilih ? 'hi' : ''}" style="height:${8 + 90 * h.v / top}px"></i><small style="height:auto">${h.n}</small></button>`).join('')}</div></section>
+  return `<section class="maju kol" style="display:block"><h1>Kemajuanmu</h1>${k.length ? `<section class="papan gelap"><div class="baris" style="align-items:flex-end"><div><div class="besar" style="font-size:3.1rem">${r.total}</div>soal pekan ini</div>${r.persen === null ? '' : `<span class="cap" style="background:var(--kuning);color:var(--tinta)">${r.persen}% tepat</span>`}</div><div class="batang">${r.hari.map((h, i) => `<button data-aksi="hari" data-i="${i}" aria-label="${h.t}: ${h.v} soal"><b>${i === hariPilih ? h.v : ''}</b><i class="${i === hariPilih ? 'hi' : ''}" style="height:${8 + 90 * h.v / top}px"></i><small style="height:auto">${h.n}</small></button>`).join('')}</div></section>` : `<section class="papan gelap awal"><div class="kue">${kue('#ffd477')}<img src="gambar/burung-hantu.webp" alt=""></div><h2>Mulai dari satu latihan</h2><p>Lima soal cukup untuk melihat kaidah mana yang sudah kuat dan mana yang masih lemah.</p><a class="tbl kuning" href="#latihan">Mulai latihan</a></section>`}
   <div class="petak"><div><div class="besar">${r.runtun} hari</div>berturut-turut</div><div><div class="besar">${r.cek}</div>kata dicek</div></div>
-  <section class="papan"><h2>Penguasaan kaidah</h2>${k.length ? k.map(([n, p, z]) => `<div class="ukur"><p><span>${KAIDAH[n]}</span><span>${p}% dari ${z} soal</span></p><i style="--p:${p}%;--c:${p < 60 ? '#d8573c' : '#1f8078'}"></i></div>`).join('') : '<p class="redup">Kerjakan satu latihan dulu, nanti kaidah yang kuat dan yang lemah muncul di sini.</p>'}<a class="tbl" style="margin-top:20px" href="#latihan">${k.length ? 'Latihan lagi' : 'Mulai latihan'}</a></section>
+  <section class="papan"><h2>Penguasaan kaidah</h2>${k.length ? k.map(([n, p, z]) => `<div class="ukur"><p><span>${KAIDAH[n]}</span><span>${p}% dari ${z} soal</span></p><i style="--p:${p}%;--c:${p < 60 ? '#d8573c' : '#1f8078'}"></i></div>`).join('') : '<p class="redup">Belum ada hasil. Persentase tiap kaidah muncul di sini setelah latihan pertama.</p>'}${k.length ? '<a class="tbl" style="margin-top:20px" href="#latihan">Latihan lagi</a>' : ''}</section>
   <div class="berdua" style="margin-top:12px"><a class="tbl lembut" href="#tentang">Tentang aplikasi</a><button class="tbl lembut" data-aksi="hapus">Hapus data</button></div></section>`;
 }
 
@@ -259,7 +259,7 @@ const lebar = matchMedia('(min-width:840px)');
 const MENU_LEBAR = [...MENU.slice(0, 4), ['latihan', 'latihan', 'Latihan'], MENU[4]];
 lebar.addEventListener('change', () => kini && gambarMenu());
 function gambarMenu() {
-  const aktif = { latihan: lebar.matches ? 'latihan' : 'beranda', tentang: 'kemajuan' }[kini] || kini;
+  const aktif = { latihan: lebar.matches ? 'latihan' : '', tentang: 'kemajuan' }[kini] ?? kini;
   menu.innerHTML = (lebar.matches ? MENU_LEBAR : MENU).map(([k, i, t]) => `<a href="#${k}" aria-label="${t}" ${k === aktif ? 'aria-current="page"' : ''}>${ikon(i)}<span>${t}</span></a>`).join('');
 }
 let kini = '';

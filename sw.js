@@ -1,5 +1,5 @@
 // Aplikasi tetap bisa dipakai tanpa internet. Berkas diambil dari simpanan, lalu diperbarui di belakang.
-const SIMPANAN = 'jaga-6.2.0';
+const SIMPANAN = 'jaga-6.2.1';
 const BERKAS = ['./', 'manifest.webmanifest', 'gaya/token.css', 'gaya/aplikasi.css', 'tampilan/aplikasi.js', 'tampilan/bagian.js', 'tampilan/simpan.js',
   'mesin/automata.js', 'mesin/kamus.js', 'mesin/periksa.js', 'data/acuan.js', 'data/kata-dasar.txt', 'data/tambahan.txt', 'data/frekuensi.txt', 'huruf/bricolage.woff2', 'huruf/instrument.woff2',
   ...['laut', 'jembatan', 'loko', 'gerbong1', 'gerbong2', 'tetes', 'cek', 'teks', 'kelas', 'latihan', 'mesin', 'burung-hantu'].map((g) => `gambar/${g}.webp`), 'gambar/ikon-192.png'];

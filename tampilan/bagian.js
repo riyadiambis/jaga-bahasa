@@ -5,7 +5,7 @@ export const aman = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;',
 const IKON = {
   latihan: 'M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17',
   rumah: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', orang: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5',
-  panah: 'M5 12h14M13 6l6 6-6 6', atas: 'M7 17L17 7M9 7h8v8', teks: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',
+  panah: 'M5 12h14M13 6l6 6-6 6', kembali: 'M19 12H5M11 6l-6 6 6 6', atas: 'M7 17L17 7M9 7h8v8', teks: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',
   kata: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500L20 20', kelas: 'M4 5h16v14H4zM4 10h16M10 10v9',
   silang: 'M6 6l12 12M18 6L6 18', cek: 'M5 12.500l4.500 4.500L19 7.500', ubah: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', salin: 'M9 9h11v11H9zM5 15H4V4h11v1',
   unduh: 'M12 4v11M7 11l5 5 5-5M5 20h14', tempel: 'M8 5H5v15h14V5h-3M9 3h6v4H9zM12 10v7M8.500 13.500h7', info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 8h.01',
