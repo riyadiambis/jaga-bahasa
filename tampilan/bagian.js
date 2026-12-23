@@ -3,6 +3,7 @@ import { bentuk } from '../mesin/automata.js';
 
 export const aman = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const IKON = {
+  latihan: 'M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17',
   rumah: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', orang: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5',
   panah: 'M5 12h14M13 6l6 6-6 6', atas: 'M7 17L17 7M9 7h8v8', teks: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',
   kata: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500L20 20', kelas: 'M4 5h16v14H4zM4 10h16M10 10v9',

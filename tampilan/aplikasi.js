@@ -143,7 +143,7 @@ function layarTeks() {
   const { potong, temu, belum } = urai(), salah = temu.filter((x) => x.r.status === 'koreksi');
   pilih = Math.min(pilih, Math.max(0, temu.length - 1));
   const kini = temu[pilih], di = new Map(temu.map((x, n) => [x.i, n]));
-  return `<section class="teks kol"><header class="baris"><div><h1>Periksa teks</h1><div class="redup" aria-live="polite">${salah.length ? `${salah.length} kata perlu koreksi` : 'Tidak ada yang perlu dikoreksi'}</div></div><div style="display:flex;gap:8px"><button class="bulat putih" data-aksi="ubahTeks" aria-label="Ubah teks">${ikon('ubah')}</button><button class="bulat putih" data-aksi="salinTeks" aria-label="Salin teks">${ikon('salin')}</button></div></header>
+  return `<section class="teks kol"><header class="baris"><div><h1>Periksa teks</h1><div class="redup" aria-live="polite">${salah.length ? `${salah.length} kata perlu koreksi` : 'Tidak ada yang perlu dikoreksi'}</div></div><div style="display:flex;gap:8px"><button class="bulat putih" data-aksi="ubahTeks" aria-label="Ubah teks">${ikon('ubah')}<span class="pc">Ubah teks</span></button><button class="bulat putih" data-aksi="salinTeks" aria-label="Salin teks">${ikon('salin')}<span class="pc">Salin teks</span></button></div></header>
   <div class="naskah">${potong.map((t, i) => (di.has(i) ? `<button data-aksi="pilih" data-n="${di.get(i)}" class="${temu[di.get(i)].r.status === 'konteks' ? 'k' : ''}" aria-pressed="${temu[di.get(i)] === kini}">${t}</button>` : aman(t))).join('') || '<span class="redup">Belum ada teks. Ketuk tombol pensil untuk menempel tulisanmu.</span>'}</div>
   <div class="temuan">${temu.length ? `<div class="baris"><h2>Temuan</h2>${salah.length ? '<button class="tbl kecil" data-aksi="semua">Betulkan semua</button>' : ''}</div><div class="geser">${temu.map((x, n) => { const k = x.r.status === 'koreksi'; return `<article class="kartu ${n === pilih ? 'on' : ''}" data-n="${n}"><button data-aksi="pilih" data-n="${n}">${k ? `<s>${x.t}</s>` : 'Lihat kalimatnya'}<b>${k ? samakan(x.t, x.r.kata) : x.t}</b><span>${k ? sebab(x.r) : x.r.catatan}</span></button><div><button data-aksi="abai" data-n="${n}" aria-label="Abaikan ${x.t}">${ikon('silang', 20)}</button><button data-aksi="${k ? 'terima' : 'abai'}" data-n="${n}" aria-label="${k ? 'Terima' : 'Sudah tepat'}">${ikon('cek')}</button></div></article>`; }).join('')}</div>`
     : `<div class="pesan"><b>${teks.trim() ? 'Tidak ada temuan' : 'Siap memeriksa'}</b><p style="margin-top:4px">${teks.trim() ? `Aplikasi hanya memeriksa imbuhan meN- dan peN-.${belum ? ` ${belum} kata berawal me atau pe belum dikenali, jadi belum dinilai.` : ''}` : 'Teksmu diproses di perangkat ini dan tidak dikirim ke mana pun.'}</p></div>`}</div></section>`;
@@ -167,14 +167,20 @@ function tulisanDi(isi) {
   return bukan.length && bukan.some((x) => x.trim().split(/\s+/).length > 7) ? bukan.join('\n\n') : '';
 }
 function bukaTulisan(t) { abaikan.clear(); pilih = 0; teks = t.slice(0, 50000); simpan('teks', teks); pergi('teks'); setTimeout(() => beriKabar('Ini tulisan, jadi dibuka di Periksa teks'), 80); }
+// Panel samping di layar lebar: kaidah yang masih keliru beserta contohnya.
+function panelKaidah(g) {
+  const lemah = Object.entries(g).filter(([, z]) => z[0] < z[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]);
+  const isi = lemah.map(([k, z]) => { const c = barisKelas.find((r) => r.kaidah === k && r.status === 'Periksa kembali'); return `<div class="ajar"><b>${KAIDAH[k]}</b><span>${z[1] - z[0]} dari ${z[1]} keliru</span><p><s>${c.jawab}</s> <a href="#kata/${c.benar}">${c.benar}</a></p></div>`; }).join('');
+  return `<aside class="pc papan"><h2>Perlu diajarkan lagi</h2>${isi || `<p class="redup">${Object.keys(g).length ? 'Semua jawaban yang dinilai sudah sesuai.' : 'Tempel jawaban siswa dulu, nanti kaidah yang masih keliru muncul di sini.'}</p>`}</aside>`;
+}
 function layarKelas() {
   barisKelas = kelas.split(/\r?\n/).filter((b) => b.trim()).map(nilai);
   const dinilai = barisKelas.filter((r) => r.benar), ok = dinilai.filter((r) => r.status === 'Sesuai').length, g = {};
   for (const r of dinilai) { const z = g[r.kaidah] ??= [0, 0]; z[1]++; if (r.status === 'Sesuai') z[0]++; }
   const batang = Object.entries(g).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 4), tampilkan = barisKelas.map((r, i) => ({ ...r, no: i + 1 })).filter((r) => saring === 'semua' || r.status !== 'Sesuai');
-  return `<section class="kelas kol"><header class="kepala"><div class="baris"><h1>Kelas</h1><div style="display:flex;gap:8px"><button class="bulat" data-aksi="csv" aria-label="Unduh CSV" ${barisKelas.length ? '' : 'disabled'}>${ikon('unduh')}</button><button class="bulat kuning" data-aksi="tempel" aria-label="Tempel jawaban">${ikon('tempel')}</button></div></div><div class="angka"><div style="flex:none"><div class="besar">${ok}/${dinilai.length}</div><div style="margin-top:4px">jawaban sesuai</div></div><div class="batang">${batang.map(([k, z]) => `<div><b>${z[0]}/${z[1]}</b><i style="height:${Math.max(8, 88 * z[0] / z[1])}px;background:var(${z[0] === z[1] ? '--air' : z[0] ? '--kuning' : '--bata'})"></i><small>${PENDEK[k]}</small></div>`).join('')}</div></div></header>
-  <div class="lembaran"><div class="baris"><h2>Jawaban siswa</h2><div class="saring">${[['semua', 'Semua'], ['keliru', 'Perlu dicek']].map(([k, t]) => `<button data-aksi="saring" data-k="${k}" aria-pressed="${saring === k}">${t}</button>`).join('')}</div></div>
-  <div class="riwayat" style="margin-top:8px">${tampilkan.map((r) => { const v = r.status === 'Sesuai' ? '--ok' : r.status === 'Periksa kembali' ? '--no' : '--info'; return `<div><i style="background:var(${v});color:var(${v}-teks);${r.status === 'Sesuai' ? 'border-radius:50%' : ''}">${r.no}</i><span>${aman(r.jawab || r.asli)}${r.dasar ? `<small class="redup" style="display:block;font-weight:500">${r.awalan}- + ${r.dasar}</small>` : ''}</span><small style="color:var(${v}-teks)">${r.status === 'Periksa kembali' ? r.benar : r.status === 'Format keliru' ? 'Bukan baris jawaban' : r.status}</small></div>`; }).join('') || `<p class="redup" style="padding:20px 0">${barisKelas.length ? 'Semua jawaban sesuai.' : 'Belum ada jawaban. Ketuk tombol tempel di kanan atas.'}</p>`}</div></div></section>`;
+  return `<section class="kelas kol"><header class="kepala"><div class="baris"><h1>Kelas</h1><div style="display:flex;gap:8px"><button class="bulat" data-aksi="csv" aria-label="Unduh CSV" ${barisKelas.length ? '' : 'disabled'}>${ikon('unduh')}<span class="pc">Unduh CSV</span></button><button class="bulat kuning" data-aksi="tempel" aria-label="Tempel jawaban">${ikon('tempel')}<span class="pc">Tempel jawaban</span></button></div></div><div class="angka"><div style="flex:none"><div class="besar">${ok}/${dinilai.length}</div><div style="margin-top:4px">jawaban sesuai</div></div><div class="batang">${batang.map(([k, z]) => `<div><b>${z[0]}/${z[1]}</b><i style="height:${Math.max(8, 88 * z[0] / z[1])}px;background:var(${z[0] === z[1] ? '--air' : z[0] ? '--kuning' : '--bata'})"></i><small>${PENDEK[k]}</small></div>`).join('')}</div></div></header>
+  <div class="lembaran duapanel"><div><div class="baris"><h2>Jawaban siswa</h2><div class="saring">${[['semua', 'Semua'], ['keliru', 'Perlu dicek']].map(([k, t]) => `<button data-aksi="saring" data-k="${k}" aria-pressed="${saring === k}">${t}</button>`).join('')}</div></div>
+  <div class="riwayat" style="margin-top:8px">${tampilkan.length ? '<div class="pc judulkolom" aria-hidden="true"><i>No</i><span>Jawaban</span><em>Kaidah</em><small>Bentuk baku</small></div>' : ''}${tampilkan.map((r) => { const v = r.status === 'Sesuai' ? '--ok' : r.status === 'Periksa kembali' ? '--no' : '--info'; return `<div><i style="background:var(${v});color:var(${v}-teks);${r.status === 'Sesuai' ? 'border-radius:50%' : ''}">${r.no}</i><span>${aman(r.jawab || r.asli)}${r.dasar ? `<small class="redup" style="display:block;font-weight:500">${r.awalan}- + ${r.dasar}</small>` : ''}</span><em class="pc">${KAIDAH[r.kaidah] || ''}</em><small style="color:var(${v}-teks)">${r.status === 'Periksa kembali' ? r.benar : r.status === 'Format keliru' ? 'Bukan baris jawaban' : r.status}</small></div>`; }).join('') || `<p class="redup" style="padding:20px 0">${barisKelas.length ? 'Semua jawaban sesuai.' : 'Belum ada jawaban. Ketuk tombol tempel di kanan atas.'}</p>`}</div></div>${panelKaidah(g)}</div></section>`;
 }
 function unduhCSV() {
   const isi = '\ufeffNo,Dasar,Prefiks,Jawaban,Status,Bentuk baku,Kaidah\r\n' + barisKelas.map((r, i) => [i + 1, r.dasar || '', r.awalan || '', r.jawab || '', r.status, r.benar || '', KAIDAH[r.kaidah] || ''].map((x) => (/,/.test(x) ? `"${x}"` : x)).join(',')).join('\r\n');
@@ -192,8 +198,17 @@ function soalBaru([a, k, y], t) {
   return { r: [a, k, y], t, c, kunci, opsi: acak([kunci, ...[...new Set(pengecoh)].filter((x) => x !== kunci).slice(0, 2)]) };
 }
 const mulai = (S) => { Q = { S, i: 0, jawab: [] }; if (location.hash === '#kuis-jalan') segar(); else location.hash = 'kuis-jalan'; };
+const TANYA = ['Mana bentuk yang tepat?', 'Awalan mana yang dipakai?', 'Panah mana yang dilewati lebih dulu?'];
+// Panel samping di layar lebar: contoh soal dari jenis yang dipilih, lalu kaidah yang paling lemah.
+function contohSoal() {
+  const [k, opsi] = [['pesona', ['mempesona', 'memesona', 'menpesona']], ['tik', ['men-', 'me-', 'menge-']], ['pesona', ['q0 → qS', 'q0 → qL', 'q0 → qF']]][jenis] || [];
+  const c = k && bentuk('meN', k), kunci = c && [c.hasil, c.alomorf + '-', 'q0 → ' + c.jejak.b[0].tujuan][jenis];
+  const lemah = Object.entries(ringkas().kaidah).map(([n, z]) => [n, Math.round(100 * z[0] / z[1])]).filter((x) => x[1] < 100).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  return `<aside class="pc papan"><h2>Contoh soal</h2>${c ? `<p class="redup">${TANYA[jenis]}</p><div class="tanya">meN- + ${k}</div><div class="opsi">${opsi.map((o) => `<div class="${o === kunci ? 'y' : ''}"><span>${o}</span>${o === kunci ? '<small>Tepat</small>' : ''}</div>`).join('')}</div><p>${sebab(c)}</p>` : `<p class="redup">Tiga jenis soal muncul bergantian.</p><div class="opsi" style="margin-top:14px">${TANYA.map((t, i) => `<div><span>${JENIS[i][0]}</span><small>${i + 1}</small></div>`).join('')}</div>`}
+  <h2 style="margin-top:26px">Paling perlu dilatih</h2>${lemah.length ? lemah.map(([n, p]) => `<div class="ukur"><p><span>${KAIDAH[n]}</span><span>${p}%</span></p><i style="--p:${p}%;--c:${p < 60 ? '#d8573c' : '#1f8078'}"></i></div>`).join('') : '<p class="redup">Setelah latihan pertama, kaidah yang masih lemah muncul di sini.</p>'}</aside>`;
+}
 function latihan() {
-  return `<section class="kelas kol"><header class="kepala"><h1>Latihan</h1><p style="margin-top:8px">Pilih jenis soalnya. Hasilnya tersimpan di perangkatmu.</p></header><div class="lembaran"><div class="pilih">${JENIS.map(([n, t], i) => `<button data-aksi="jenis" data-i="${i}" aria-pressed="${jenis === i}"><b>${n}</b>${t}</button>`).join('')}</div><h2 class="judulan">Jumlah soal</h2><div class="cip">${[5, 10, 15].map((n) => `<button data-aksi="banyak" data-n="${n}" aria-pressed="${banyak === n}">${n}</button>`).join('')}</div><div style="margin-top:26px"><button class="tbl" data-aksi="mulai">Mulai latihan</button></div></div></section>`;
+  return `<section class="kelas kol"><header class="kepala"><h1>Latihan</h1><p style="margin-top:8px">Pilih jenis soalnya. Hasilnya tersimpan di perangkatmu.</p></header><div class="lembaran duapanel"><div><div class="pilih">${JENIS.map(([n, t], i) => `<button data-aksi="jenis" data-i="${i}" aria-pressed="${jenis === i}"><b>${n}</b>${t}</button>`).join('')}</div><h2 class="judulan">Jumlah soal</h2><div class="cip">${[5, 10, 15].map((n) => `<button data-aksi="banyak" data-n="${n}" aria-pressed="${banyak === n}">${n}</button>`).join('')}</div><div style="margin-top:26px"><button class="tbl" data-aksi="mulai">Mulai latihan</button></div></div>${contohSoal()}</div></section>`;
 }
 function kuis() {
   if (!Q) return latihan();
@@ -201,7 +216,7 @@ function kuis() {
   if (!s) return hasil();
   const [a, k] = s.r;
   return `<section class="kuis kol"><header><a class="bulat" href="#latihan" aria-label="Tutup latihan">${ikon('silang')}</a><div class="halte" role="img" aria-label="Soal ${Q.i + 1} dari ${n}, ${Q.jawab.filter((x) => x.ok).length} tepat">${Q.S.map((_, i) => `<i class="${Q.jawab[i] ? (Q.jawab[i].ok ? 'y' : 'n') : i === Q.i ? 's' : ''}"></i>`).join('')}</div><b>${Q.i + 1}/${n}</b></header>
-  <div class="soal"><div>${['Mana bentuk yang tepat?', 'Awalan mana yang dipakai?', 'Panah mana yang dilewati lebih dulu?'][s.t]}</div><h1>${a}- + ${k}</h1></div>
+  <div class="soal"><div>${TANYA[s.t]}</div><h1>${a}- + ${k}</h1></div>
   <div class="lintas"><img src="gambar/loko.webp" alt="" style="left:calc((100% - 96px) * ${n > 1 ? Q.i / (n - 1) : 0} + 6px)"><div class="jembatan"></div></div>
   <div class="jawab"><div class="opsi">${s.opsi.map((o, i) => { const v = j ? (o === s.kunci ? 'y' : o === j.v ? 'n' : '') : ''; return `<button data-aksi="jawab" data-i="${i}" class="${v}" ${j ? 'disabled style="opacity:1"' : ''}><span>${o}</span><small>${v === 'y' ? 'Tepat' : v === 'n' ? 'Belum' : 'ABC'[i]}</small></button>`; }).join('')}</div><p class="catatan" aria-live="polite">${j ? `${sebab(s.c)} Jadinya <b>${s.r[2]}</b>.` : 'Kenapa hurufnya luluh atau tetap? Jawab dulu.'}</p><button class="tbl" data-aksi="lanjutKuis" ${j ? '' : 'disabled'}>${Q.i === n - 1 ? 'Lihat hasil' : 'Soal berikutnya'}</button></div></section>`;
 }
@@ -239,6 +254,14 @@ function tentang() {
 // ---------- pengatur layar ----------
 const LAYAR = { beranda, kata, teks: layarTeks, kelas: layarKelas, latihan, 'kuis-jalan': kuis, kemajuan, tentang, sambut, kenalan };
 const MENU = [['beranda', 'rumah', 'Beranda'], ['teks', 'teks', 'Teks'], ['kata', 'kata', 'Kata'], ['kelas', 'kelas', 'Kelas'], ['kemajuan', 'orang', 'Kemajuan']];
+// Di layar lebar menu punya tempat untuk Latihan.
+const lebar = matchMedia('(min-width:840px)');
+const MENU_LEBAR = [...MENU.slice(0, 4), ['latihan', 'latihan', 'Latihan'], MENU[4]];
+lebar.addEventListener('change', () => kini && gambarMenu());
+function gambarMenu() {
+  const aktif = { latihan: lebar.matches ? 'latihan' : 'beranda', tentang: 'kemajuan' }[kini] || kini;
+  menu.innerHTML = (lebar.matches ? MENU_LEBAR : MENU).map(([k, i, t]) => `<a href="#${k}" aria-label="${t}" ${k === aktif ? 'aria-current="page"' : ''}>${ikon(i)}<span>${t}</span></a>`).join('');
+}
 let kini = '';
 function tampil() {
   let [nama, isi] = decodeURIComponent(location.hash.slice(1)).split('/');
@@ -255,11 +278,10 @@ function tampil() {
   layar.innerHTML = LAYAR[nama](isi);
   const penuh = ['sambut', 'kenalan', 'kuis-jalan'].includes(nama);
   menu.hidden = penuh; document.body.classList.toggle('penuh', penuh);
-  const aktif = { latihan: 'beranda', tentang: 'kemajuan' }[nama] || nama;
-  menu.innerHTML = MENU.map(([k, i, t]) => `<a href="#${k}" aria-label="${t}" ${k === aktif ? 'aria-current="page"' : ''}>${ikon(i)}<span>${t}</span></a>`).join('');
+  gambarMenu();
   if (pindah || nama === 'kata') { scrollTo(0, 0); layar.focus({ preventScroll: true }); }
 }
-function segar() { const n = $('.naskah')?.scrollTop, g = $('.temuan .geser')?.scrollLeft, y = scrollY; layar.innerHTML = LAYAR[kini](); if (n) $('.naskah').scrollTop = n; if (g && $('.temuan .geser')) $('.temuan .geser').scrollLeft = g; scrollTo(0, y); }
+function segar() { const n = $('.naskah')?.scrollTop, g = $('.temuan .geser')?.scrollLeft, a = $('.temuan .geser')?.scrollTop, y = scrollY; layar.innerHTML = LAYAR[kini](); if (n) $('.naskah').scrollTop = n; if (g && $('.temuan .geser')) $('.temuan .geser').scrollLeft = g; if (a && $('.temuan .geser')) $('.temuan .geser').scrollTop = a; scrollTo(0, y); }
 
 function bukaLembar(judul, ket, nilaiAwal, tombol, contoh, selesai) {
   lembar.innerHTML = `<form method="dialog"><label for="isian">${judul}</label><p>${ket}</p><textarea id="isian" maxlength="50000" placeholder="Tempel di sini" spellcheck="false" autocapitalize="none">${aman(nilaiAwal)}</textarea><button class="tbl" value="ya">${tombol}</button><div class="berdua" style="margin-top:8px"><button type="button" class="tbl lembut" data-contoh>Isi contoh</button><button type="button" class="tbl lembut" data-kosong>Kosongkan</button></div></form>`;

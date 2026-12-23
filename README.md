@@ -42,6 +42,8 @@ JAGA Bahasa memeriksa kata tersebut dengan mesin kaidah, bukan tebakan. Aplikasi
 
 ![Periksa teks di layar komputer](docs/layar/komputer-teks.webp)
 
+![Rekap kelas di layar komputer](docs/layar/komputer-kelas.webp)
+
 ![Jejak mesin di layar komputer](docs/layar/komputer-jejak.webp)
 
 Isi pada gambar merupakan contoh, bukan data siswa sebenarnya.
